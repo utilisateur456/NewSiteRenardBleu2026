@@ -1,0 +1,1543 @@
+<title>Renard Bleu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Voyance et Médecine Chamanique en Suisse">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:wght@300;400;500;600;700&display=swap">
+
+<style>
+/* Layout: organic flowing sections, sage-smoke particles, forest-mist palette */
+:root {
+  --cream: #F7F3ED;
+  --mist: #E8E2D8;
+  --parch: #EDE7DC;
+  --deep: #2B3A42;
+  --deep2: #3D4F58;
+  --fox: #C4622A;
+  --fox-light: #D4844E;
+  --sage: #6B8F71;
+  --sage-light: #94B89A;
+  --spirit: #8B7EC8;
+  --spirit-light: #A99DDC;
+  --text: #3A3A3A;
+  --dim: #7A7568;
+  --faint: #C5BFB4;
+  --border: rgba(43,58,66,0.08);
+
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body: 'Nunito Sans', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cream: #1A1E22;
+    --mist: #22272C;
+    --parch: #252B30;
+    --deep: #E4DED4;
+    --deep2: #BFB8AC;
+    --fox: #D4844E;
+    --fox-light: #E0A06E;
+    --sage: #94B89A;
+    --sage-light: #B0D1B5;
+    --spirit: #A99DDC;
+    --spirit-light: #BFB5E8;
+    --text: #D4CEC4;
+    --dim: #9A9488;
+    --faint: #3A3832;
+    --border: rgba(228,222,212,0.08);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --cream: #1A1E22;
+  --mist: #22272C;
+  --parch: #252B30;
+  --deep: #E4DED4;
+  --deep2: #BFB8AC;
+  --fox: #D4844E;
+  --fox-light: #E0A06E;
+  --sage: #94B89A;
+  --sage-light: #B0D1B5;
+  --spirit: #A99DDC;
+  --spirit-light: #BFB5E8;
+  --text: #D4CEC4;
+  --dim: #9A9488;
+  --faint: #3A3832;
+  --border: rgba(228,222,212,0.08);
+  color-scheme: dark;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--ff-body);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* -- Canvas de particules -- */
+#smoke-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.wrap { position: relative; z-index: 1; }
+
+/* -- NAV -- */
+nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0; right: 0;
+  z-index: 200;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: max(24px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 210;
+  background: var(--cream);
+}
+
+.logo-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.logo-img {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--fox);
+  background: var(--mist);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  transition: transform 0.3s;
+}
+.logo-nav:hover .logo-img { transform: rotate(8deg) scale(1.05); }
+.logo-title {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--deep);
+  letter-spacing: 0.02em;
+}
+.logo-title span { color: var(--fox); }
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  align-items: center;
+}
+.nav-item { position: relative; }
+.nav-link {
+  display: block;
+  padding: 8px 12px;
+  font-family: var(--ff-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dim);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.25s;
+  letter-spacing: 0.03em;
+}
+.nav-link:hover, .nav-link.active { color: var(--fox); }
+.nav-item:hover .dropdown { opacity: 1; pointer-events: all; }
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 220px;
+  background: color-mix(in srgb, var(--cream) 97%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  padding: 6px 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+.drop-link {
+  display: block;
+  padding: 10px 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--dim);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-left: 2px solid transparent;
+}
+.drop-link:hover {
+  color: var(--fox);
+  border-left-color: var(--fox);
+  background: color-mix(in srgb, var(--fox) 5%, transparent);
+  padding-left: 24px;
+}
+
+.ham {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+.ham span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--fox);
+  transition: all 0.3s;
+  border-radius: 1px;
+}
+
+/* -- PAGES (SPA) -- */
+.page { display: none; min-height: 100vh; padding-top: 64px; }
+.page.active { display: block; animation: pageIn 0.5s ease both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* -- HERO -- */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 100px);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 60%, color-mix(in srgb, var(--sage) 8%, transparent), transparent),
+    radial-gradient(ellipse 40% 40% at 20% 80%, color-mix(in srgb, var(--spirit) 6%, transparent), transparent),
+    radial-gradient(ellipse 35% 35% at 80% 20%, color-mix(in srgb, var(--fox) 5%, transparent), transparent);
+}
+
+.hero-logo-anim {
+  width: clamp(120px, 18vw, 180px);
+  height: clamp(120px, 18vw, 180px);
+  margin-bottom: 32px;
+  position: relative;
+  opacity: 0;
+  animation: heroLogoIn 1s 0.2s ease both;
+}
+@keyframes heroLogoIn { from { opacity: 0; transform: scale(0.9) translateY(16px); } to { opacity: 1; transform: none; } }
+.hero-logo-anim::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--fox) 30%, transparent), color-mix(in srgb, var(--sage) 20%, transparent), color-mix(in srgb, var(--spirit) 25%, transparent), transparent);
+  animation: haloSpin 10s linear infinite;
+}
+@keyframes haloSpin { to { transform: rotate(360deg); } }
+.hero-logo-anim .fox-circle {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--mist);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  position: relative;
+  z-index: 1;
+  border: 2px solid color-mix(in srgb, var(--fox) 40%, transparent);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--fox) 15%, transparent);
+}
+
+.hero-eyebrow {
+  font-family: var(--ff-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  font-weight: 600;
+  color: var(--sage);
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+h1.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  color: var(--deep);
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s ease both;
+}
+h1.hero-title .accent { color: var(--fox); }
+.hero-rule {
+  width: 0;
+  height: 1px;
+  margin: 20px auto;
+  background: linear-gradient(90deg, transparent, var(--fox), var(--sage), var(--spirit), var(--sage), var(--fox), transparent);
+  opacity: 0;
+  animation: ruleGrow 1s 0.7s ease both;
+}
+@keyframes ruleGrow { to { width: 160px; opacity: 1; } }
+.hero-sub {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--dim);
+  max-width: 480px;
+  margin: 12px auto 0;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s ease both;
+}
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s ease both;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* -- BOUTONS -- */
+.btn {
+  display: inline-block;
+  font-family: var(--ff-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+  border-radius: 32px;
+  letter-spacing: 0.02em;
+}
+.btn-primary {
+  padding: 14px 36px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--fox), var(--fox-light));
+  border: none;
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--fox) 25%, transparent);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px color-mix(in srgb, var(--fox) 35%, transparent); }
+.btn-outline {
+  padding: 13px 36px;
+  color: var(--fox);
+  background: transparent;
+  border: 1.5px solid var(--fox);
+}
+.btn-outline:hover { background: color-mix(in srgb, var(--fox) 6%, transparent); transform: translateY(-2px); }
+
+/* -- SERVICES GRID -- */
+.services-section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-family: var(--ff-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  font-weight: 600;
+  color: var(--sage);
+  text-align: center;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  color: var(--deep);
+  text-align: center;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.section-lead {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--dim);
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 48px;
+}
+
+.srv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.srv-card {
+  background: var(--mist);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.srv-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px color-mix(in srgb, var(--deep) 8%, transparent);
+  border-color: color-mix(in srgb, var(--fox) 20%, transparent);
+}
+.srv-icon {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 14px;
+  transition: transform 0.3s;
+}
+.srv-card:hover .srv-icon { transform: scale(1.15); }
+.srv-card h3 {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 10px;
+}
+.srv-card p {
+  font-size: 0.9rem;
+  color: var(--dim);
+  line-height: 1.65;
+}
+
+/* -- PAGE INTERIEURE -- */
+.page-header {
+  padding: 48px 20px 40px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sage) 4%, transparent), transparent);
+}
+.page-header h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  color: var(--deep);
+  margin-bottom: 12px;
+}
+.page-header p {
+  font-family: var(--ff-display);
+  font-style: italic;
+  color: var(--dim);
+  font-size: 1.05rem;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.content { max-width: 800px; margin: 0 auto; padding: 56px 20px; }
+.content h3 {
+  font-family: var(--ff-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--deep);
+  margin: 40px 0 16px;
+}
+.content h3:first-child { margin-top: 0; }
+.content p { margin-bottom: 16px; color: var(--text); }
+.content ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+.content ul li {
+  padding: 8px 0 8px 24px;
+  position: relative;
+  color: var(--text);
+  line-height: 1.7;
+  border-bottom: 1px solid var(--border);
+}
+.content ul li::before {
+  content: '◈';
+  position: absolute;
+  left: 0;
+  color: var(--sage);
+  font-size: 0.7rem;
+  top: 12px;
+}
+
+/* -- TARIFS -- */
+.prices-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin: 36px 0;
+}
+.price-card {
+  flex: 0 0 260px;
+  background: var(--mist);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.price-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--fox), var(--sage), var(--spirit));
+}
+.price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px color-mix(in srgb, var(--deep) 8%, transparent); }
+.price-card .p-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+.price-card h4 {
+  font-family: var(--ff-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 10px;
+}
+.price-card .amount {
+  font-family: var(--ff-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--fox);
+  margin: 12px 0;
+}
+.price-card .desc {
+  font-size: 0.88rem;
+  color: var(--dim);
+  line-height: 1.6;
+}
+
+/* -- INFO BOX -- */
+.info-box {
+  background: var(--mist);
+  border-left: 3px solid var(--sage);
+  padding: 20px 24px;
+  margin: 24px 0;
+  border-radius: 0 12px 12px 0;
+}
+.info-box.fox { border-left-color: var(--fox); }
+.info-box.spirit { border-left-color: var(--spirit); }
+.info-box h4 {
+  font-family: var(--ff-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 8px;
+}
+.info-box p { font-size: 0.92rem; color: var(--dim); }
+
+/* -- FORMULAIRE -- */
+.form-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 56px 20px;
+}
+.contact-info h3,
+.form-wrap h3 {
+  font-family: var(--ff-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 20px;
+}
+.ci-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.ci-row:hover { color: var(--fox); }
+.ci-icon {
+  width: 42px; height: 42px;
+  flex-shrink: 0;
+  background: var(--mist);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.ci-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--deep);
+}
+.ci-val { font-size: 0.85rem; color: var(--dim); }
+
+.form-grid { display: flex; flex-direction: column; gap: 14px; }
+.fg label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dim);
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+.fg input, .fg textarea, .fg select {
+  width: 100%;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 16px;
+  font-family: var(--ff-body);
+  font-size: 0.95rem;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s;
+  -webkit-appearance: none;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--fox); }
+.fg select option { background: var(--cream); }
+.fg textarea { height: 100px; resize: vertical; }
+.fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* -- PAIEMENT -- */
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+.pay-method {
+  background: var(--mist);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 14px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.pay-method:hover { border-color: var(--fox); transform: translateY(-2px); }
+.pay-method .pm-icon { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+.pay-method .pm-name { font-size: 0.78rem; font-weight: 600; color: var(--dim); }
+
+/* -- REVEAL on scroll -- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* -- FORMATION -- */
+.formation-card {
+  background: var(--mist);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 16px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.formation-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--fox), var(--sage), var(--spirit));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.formation-card:hover { transform: translateX(4px); border-color: color-mix(in srgb, var(--fox) 20%, transparent); }
+.formation-card:hover::before { opacity: 1; }
+.formation-card h3 {
+  font-family: var(--ff-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--deep);
+  margin-bottom: 8px;
+}
+.formation-card p { font-size: 0.92rem; color: var(--dim); }
+
+/* -- FOOTER -- */
+footer {
+  background: var(--mist);
+  border-top: 1px solid var(--border);
+  padding: 48px 20px;
+  text-align: center;
+}
+.ft-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-family: var(--ff-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--deep);
+}
+.ft-logo span { color: var(--fox); }
+.ft-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin-bottom: 20px;
+}
+.ft-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+.ft-link:hover { color: var(--fox); }
+.ft-social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.soc-link {
+  width: 40px; height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+.soc-link:hover { border-color: var(--fox); color: var(--fox); }
+.ft-copy { font-size: 0.75rem; color: var(--faint); }
+
+/* -- MOBILE -- */
+.mob-menu {
+  display: none;
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  left: 0; right: 0; bottom: 0;
+  background: color-mix(in srgb, var(--cream) 97%, transparent);
+  backdrop-filter: blur(16px);
+  z-index: 190;
+  flex-direction: column;
+  padding: 16px 24px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.mob-menu.show { display: flex; }
+.mob-link {
+  padding: 14px 0;
+  font-family: var(--ff-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--dim);
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.mob-link:hover { color: var(--fox); }
+.mob-sub {
+  font-size: 0.85rem;
+  color: var(--faint);
+  padding: 10px 0 10px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.mob-sub:hover { color: var(--fox); }
+
+/* -- VIDEO EMBED CONTAINER -- */
+.video-wrap {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  margin: 32px 0;
+  background: var(--mist);
+  border: 1px solid var(--border);
+}
+
+/* -- COLS -- */
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin: 36px 0;
+}
+
+/* -- SEPARATOR -- */
+.sep {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 40px 0;
+}
+.sep::before, .sep::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+.sep span { color: var(--sage); font-size: 0.9rem; }
+
+/* -- RESPONSIVE -- */
+@media (max-width: 900px) {
+  .srv-grid { grid-template-columns: 1fr 1fr; }
+  .form-section { grid-template-columns: 1fr; }
+  .two-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .nav-links { display: none; }
+  .ham { display: flex; }
+  .srv-grid { grid-template-columns: 1fr; }
+  .hero { min-height: 70vh; }
+  .prices-row { flex-direction: column; align-items: center; }
+  .price-card { flex: 0 0 auto; width: 100%; max-width: 320px; }
+  .fg-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  #smoke-canvas { display: none; }
+}
+</style>
+
+<canvas id="smoke-canvas"></canvas>
+
+<div class="wrap">
+  <!-- NAV -->
+  <nav>
+    <a class="logo-nav" onclick="goTo('accueil')">
+      <div class="logo-img">🦊</div>
+      <div class="logo-title">Renard <span>Bleu</span></div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a class="nav-link" onclick="goTo('accueil')">Accueil</a></li>
+      <li class="nav-item">
+        <a class="nav-link" onclick="goTo('voyance')">Voyance</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" onclick="goTo('soins')">Soins Chamaniques</a>
+        <div class="dropdown">
+          <a class="drop-link" onclick="goTo('nettoyage')">Nettoyage Energetique</a>
+          <a class="drop-link" onclick="goTo('tambour')">Soin au Tambour</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" onclick="goTo('totem')">Animal Totem</a>
+        <div class="dropdown">
+          <a class="drop-link" onclick="goTo('pouvoir')">Animal de Pouvoir</a>
+        </div>
+      </li>
+      <li class="nav-item"><a class="nav-link" onclick="goTo('geobiologie')">Geobiologie</a></li>
+      <li class="nav-item"><a class="nav-link" onclick="goTo('formation')">Formation</a></li>
+      <li class="nav-item">
+        <a class="nav-link" onclick="goTo('contact')">Contact</a>
+        <div class="dropdown">
+          <a class="drop-link" onclick="goTo('paiement')">Modalites de Paiement</a>
+          <a class="drop-link" onclick="goTo('mentions')">Mentions legales</a>
+        </div>
+      </li>
+      <li class="nav-item"><a class="nav-link" href="https://renardbleu.mycommerce.shop/" target="_blank">Boutique</a></li>
+    </ul>
+    <button class="ham" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mob-menu" id="mobMenu">
+    <a class="mob-link" onclick="goTo('accueil');toggleMob()">Accueil</a>
+    <a class="mob-link" onclick="goTo('voyance');toggleMob()">Voyance</a>
+    <a class="mob-link" onclick="goTo('soins');toggleMob()">Soins Chamaniques</a>
+    <a class="mob-sub" onclick="goTo('nettoyage');toggleMob()">Nettoyage Energetique</a>
+    <a class="mob-sub" onclick="goTo('tambour');toggleMob()">Soin au Tambour</a>
+    <a class="mob-link" onclick="goTo('totem');toggleMob()">Mon Animal Totem</a>
+    <a class="mob-sub" onclick="goTo('pouvoir');toggleMob()">Mon Animal de Pouvoir</a>
+    <a class="mob-link" onclick="goTo('geobiologie');toggleMob()">Geobiologie</a>
+    <a class="mob-link" onclick="goTo('formation');toggleMob()">Formation</a>
+    <a class="mob-link" onclick="goTo('contact');toggleMob()">Contact</a>
+    <a class="mob-sub" onclick="goTo('paiement');toggleMob()">Modalites de Paiement</a>
+    <a class="mob-sub" onclick="goTo('mentions');toggleMob()">Mentions legales</a>
+    <a class="mob-link" href="https://renardbleu.mycommerce.shop/" target="_blank">Boutique</a>
+  </div>
+
+  <!-- ============ ACCUEIL ============ -->
+  <div class="page active" id="pg-accueil">
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-logo-anim">
+        <div class="fox-circle">🦊</div>
+      </div>
+      <div class="hero-eyebrow">Voyance &amp; Medecine Chamanique</div>
+      <h1 class="hero-title">Renard <span class="accent">Bleu</span></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">Un espace bienveillant pour eclairer votre chemin de vie, entre voyance intuitive et sagesse chamanique.</p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" onclick="goTo('voyance')">Consultation de voyance</a>
+        <a class="btn btn-outline" onclick="goTo('soins')">Soins chamaniques</a>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div class="services-section">
+      <div class="section-label reveal">Ce que je vous propose</div>
+      <h2 class="section-title reveal">Mes pratiques</h2>
+      <p class="section-lead reveal">Chaque soin est adapte a votre situation, dans le respect de votre libre arbitre et de votre rythme.</p>
+
+      <div class="srv-grid">
+        <div class="srv-card reveal" onclick="goTo('voyance')">
+          <span class="srv-icon">🔮</span>
+          <h3>Voyance</h3>
+          <p>Consultations en presentiel, par telephone ou en video pour eclairer vos questionnements.</p>
+        </div>
+        <div class="srv-card reveal" onclick="goTo('soins')">
+          <span class="srv-icon">🪶</span>
+          <h3>Soins Chamaniques</h3>
+          <p>Extraction chamanique et recouvrement d'ame au son du tambour sacre.</p>
+        </div>
+        <div class="srv-card reveal" onclick="goTo('totem')">
+          <span class="srv-icon">🐺</span>
+          <h3>Animal Totem</h3>
+          <p>Decouvrez votre animal protecteur lors d'une meditation guidee au tambour.</p>
+        </div>
+        <div class="srv-card reveal" onclick="goTo('geobiologie')">
+          <span class="srv-icon">🌿</span>
+          <h3>Geobiologie</h3>
+          <p>Harmonisez les energies de votre lieu de vie ou de travail.</p>
+        </div>
+        <div class="srv-card reveal" onclick="goTo('nettoyage')">
+          <span class="srv-icon">✨</span>
+          <h3>Nettoyage Energetique</h3>
+          <p>Liberez vos espaces des energies anciennes et retrouvez la serenite.</p>
+        </div>
+        <div class="srv-card reveal" onclick="goTo('formation')">
+          <span class="srv-icon">📖</span>
+          <h3>Formation</h3>
+          <p>Apprenez les bases de la voyance et du chamanisme.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section temoignage / intro -->
+    <div class="content">
+      <div class="sep reveal"><span>◈</span></div>
+      <div class="reveal">
+        <h3>Un service de voyance bienveillant</h3>
+        <p>Fort de mon experience dans l'animation d'emissions televisees consacrees a la voyance, je mets mon don au service de vos interrogations. Mes consultations sont dispensees avec bienveillance et sans complaisance.</p>
+        <p>Je vous offre des perspectives et des conseils eclaires, vous aidant a aborder l'avenir avec serenite, tout en preservant votre libre arbitre.</p>
+      </div>
+      <div class="info-box fox reveal">
+        <h4>Contactez-moi</h4>
+        <p>Telephone : +41 79 374 59 83<br>Email : info@renardbleu.ch</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VOYANCE ============ -->
+  <div class="page" id="pg-voyance">
+    <div class="page-header">
+      <div class="hero-eyebrow">Renard Bleu</div>
+      <h2>Voyance</h2>
+      <p>Des consultations adaptees a vos questionnements, dans un cadre respectueux et bienveillant.</p>
+    </div>
+    <div class="content">
+      <h3>Des reponses a vos questions de vie</h3>
+      <p>Que ce soit pour une question precise ou une consultation approfondie, je vous accompagne avec bienveillance. Chaque seance est unique et adaptee a votre situation personnelle.</p>
+
+      <div class="prices-row reveal">
+        <div class="price-card">
+          <span class="p-icon">🔮</span>
+          <h4>Voyance en presentiel ou telephone</h4>
+          <div class="amount">CHF 90.-</div>
+          <div class="desc">Seance approfondie d'1 heure, en face a face ou par telephone.</div>
+        </div>
+        <div class="price-card">
+          <span class="p-icon">🎥</span>
+          <h4>Question specifique / reponse en video</h4>
+          <div class="amount">CHF 30.-</div>
+          <div class="desc">Reponse detaillee en video pour une question precise.</div>
+        </div>
+        <div class="price-card">
+          <span class="p-icon">✉️</span>
+          <h4>Question specifique / reponse par e-mail</h4>
+          <div class="amount">CHF 30.-</div>
+          <div class="desc">Reponse detaillee par courriel. Discrete et approfondie.</div>
+        </div>
+      </div>
+
+      <div class="sep reveal"><span>◈</span></div>
+
+      <h3>Demande de rendez-vous</h3>
+      <div class="form-grid reveal">
+        <div class="fg">
+          <label>Civilite</label>
+          <select id="voyance-civ"><option>Choisissez</option><option>Mme</option><option>M.</option></select>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Prenom *</label><input type="text" required></div>
+          <div class="fg"><label>Nom *</label><input type="text" required></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>E-mail *</label><input type="email" required></div>
+          <div class="fg"><label>Telephone *</label><input type="tel" required></div>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Decrivez votre demande..."></textarea></div>
+        <button class="btn btn-primary" type="button" style="align-self:start">Envoyer ma demande</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SOINS CHAMANIQUES ============ -->
+  <div class="page" id="pg-soins">
+    <div class="page-header">
+      <div class="hero-eyebrow">Medecine Chamanique</div>
+      <h2>Soins Chamaniques</h2>
+      <p>Retrouvez votre equilibre energetique grace a des pratiques ancestrales.</p>
+    </div>
+    <div class="content">
+      <h3>Comprendre les soins chamaniques</h3>
+      <p>Selon les chamans, la maladie et les difficultes de vie peuvent venir d'energies nefastes, envoyees de l'exterieur ou creees par la souffrance interieure : culpabilite, amertume, tristesse. Apres un choc, l'ame peut perdre de son energie et se fragmenter.</p>
+      <p>Les symptomes incluent la fatigue, la depression, des difficultes emotionnelles et des desequilibres chroniques.</p>
+
+      <div class="two-cols reveal">
+        <div class="info-box">
+          <h4>Extraction chamanique</h4>
+          <p>Retrait de la mauvaise energie du corps, qui est ensuite "recrachee" dans un recipient d'eau, afin de purifier votre champ energetique.</p>
+        </div>
+        <div class="info-box spirit">
+          <h4>Recouvrement de bouts d'ame</h4>
+          <p>Reformer l'unite energetique de l'ame lors de meditations profondes au son du tambour chamanique.</p>
+        </div>
+      </div>
+
+      <div class="prices-row reveal">
+        <div class="price-card">
+          <span class="p-icon">🪶</span>
+          <h4>Soin chamanique</h4>
+          <div class="amount">CHF 90.-</div>
+          <div class="desc">Seance complete avec extraction et/ou recouvrement d'ame.</div>
+        </div>
+      </div>
+
+      <div class="sep reveal"><span>◈</span></div>
+
+      <h3>Demande de rendez-vous</h3>
+      <div class="form-grid reveal">
+        <div class="fg">
+          <label>Civilite</label>
+          <select><option>Choisissez</option><option>Mme</option><option>M.</option></select>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Prenom *</label><input type="text" required></div>
+          <div class="fg"><label>Nom *</label><input type="text" required></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Telephone *</label><input type="tel" required></div>
+          <div class="fg"><label>E-mail *</label><input type="email" required></div>
+        </div>
+        <div class="fg"><label>Objet de votre demande *</label><input type="text" required></div>
+        <div class="fg"><label>Message</label><textarea></textarea></div>
+        <button class="btn btn-primary" type="button" style="align-self:start">Envoyer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ NETTOYAGE ENERGETIQUE ============ -->
+  <div class="page" id="pg-nettoyage">
+    <div class="page-header">
+      <div class="hero-eyebrow">Soins Chamaniques</div>
+      <h2>Nettoyage Energetique</h2>
+      <p>Liberez vos espaces de vie des energies perturbatrices.</p>
+    </div>
+    <div class="content">
+      <h3>Purifier votre lieu de vie</h3>
+      <p>Le nettoyage energetique vise a liberer un lieu (domicile, bureau, cabinet) d'energies anciennes ou perturbatrices. Il purifie les pieces et le mobilier de leurs souvenirs et emotions, pour une atmosphere plus apaisee et un sommeil plus serein.</p>
+
+      <h3>Retrait d'entites</h3>
+      <p>Le retrait d'entites repose sur une anamnese et un diagnostic au pendule. Il concerne les lieux, les objets ou la personne. Fatigue inexpliquee, bruits ou deplacements d'objets peuvent etre des signes. Je pratique ces rituels depuis plus de 10 ans.</p>
+
+      <div class="prices-row reveal">
+        <div class="price-card">
+          <span class="p-icon">✨</span>
+          <h4>Nettoyage energetique / Retrait d'entites</h4>
+          <div class="amount">CHF 150.-</div>
+          <div class="desc">Intervention complete a domicile ou a distance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SOIN AU TAMBOUR ============ -->
+  <div class="page" id="pg-tambour">
+    <div class="page-header">
+      <div class="hero-eyebrow">Soins Chamaniques</div>
+      <h2>Soin au Tambour</h2>
+      <p>Le tambour chamanique comme outil de guerison et de voyage interieur.</p>
+    </div>
+    <div class="content">
+      <h3>Le pouvoir du tambour</h3>
+      <p>Le tambour chamanique est l'un des outils les plus puissants de la medecine chamanique. Son rythme regulier permet d'entrer dans un etat modifie de conscience propice au voyage chamanique et a la guerison energetique.</p>
+      <p>Lors d'une seance de soin au tambour, le praticien entre en contact avec les esprits aidants pour faciliter le recouvrement d'ame et l'extraction des energies nefastes.</p>
+
+      <div class="info-box spirit reveal">
+        <h4>Deroulement d'une seance</h4>
+        <p>La seance debute par un entretien, suivi d'une meditation accompagnee au son du tambour. Le praticien voyage pour vous et vous transmet les messages recus.</p>
+      </div>
+
+      <div class="prices-row reveal">
+        <div class="price-card">
+          <span class="p-icon">🥁</span>
+          <h4>Soin au Tambour</h4>
+          <div class="amount">CHF 90.-</div>
+          <div class="desc">Seance complete avec voyage chamanique.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ANIMAL TOTEM ============ -->
+  <div class="page" id="pg-totem">
+    <div class="page-header">
+      <div class="hero-eyebrow">Chamanisme</div>
+      <h2>Mon Animal Totem</h2>
+      <p>Rencontrez votre animal protecteur lors d'une meditation guidee.</p>
+    </div>
+    <div class="content">
+      <h3>Rencontrer son animal totem</h3>
+      <p>Une seance de meditation au son du tambour, d'une duree minimale de 30 minutes, pour decouvrir votre animal totem. Cette meditation vous permet d'entrer en relation avec cet animal, qui reflete votre personnalite, revele vos forces et faiblesses, et vous accompagne tout au long de votre vie.</p>
+      <p>L'animal totem est comme un ange gardien : il vous protege, vous guide et vous soutient dans les moments importants de votre existence.</p>
+
+      <div class="prices-row reveal">
+        <div class="price-card">
+          <span class="p-icon">🐺</span>
+          <h4>Decouverte de l'animal totem</h4>
+          <div class="amount">CHF 90.-</div>
+          <div class="desc">Seance de meditation de 30 min. minimum au son du tambour.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ANIMAL DE POUVOIR ============ -->
+  <div class="page" id="pg-pouvoir">
+    <div class="page-header">
+      <div class="hero-eyebrow">Chamanisme</div>
+      <h2>Mon Animal de Pouvoir</h2>
+      <p>Restaurez votre lien avec votre esprit gardien.</p>
+    </div>
+    <div class="content">
+      <h3>Restauration de son animal de pouvoir</h3>
+      <p>L'esprit gardien vous protege contre les energies negatives externes. Une personne deprimee, fragile ou souvent malade pourrait avoir perdu son animal de pouvoir.</p>
+      <p>La seance proposee est une meditation au son du tambour pour retrouver cet animal et le reintegrer, afin de retrouver force et protection.</p>
+
+      <div class="info-box reveal">
+        <h4>L'esprit gardien</h4>
+        <p>L'esprit gardien rend celui qui le possede resistant aux differentes intrusions d'energies negatives externes.</p>
+      </div>
+
+      <div class="prices-row reveal">
+        <div class="price-card">
+          <span class="p-icon">🦅</span>
+          <h4>Restauration de l'animal de pouvoir</h4>
+          <div class="amount">CHF 90.-</div>
+          <div class="desc">Seance de meditation profonde au tambour chamanique.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GEOBIOLOGIE ============ -->
+  <div class="page" id="pg-geobiologie">
+    <div class="page-header">
+      <div class="hero-eyebrow">Harmonisation des lieux</div>
+      <h2>Geobiologie</h2>
+      <p>Harmoniser les lieux pour le bien-etre.</p>
+    </div>
+    <div class="content">
+      <h3>L'art de detecter et d'harmoniser</h3>
+      <p>Que ce soit pour un projet immobilier, un malaise inexplique a domicile, ou pour vivre dans un lieu en accord avec ses energies, la geobiologie detecte et harmonise les influences invisibles qui touchent la sante, le bien-etre et l'equilibre dans les lieux de vie.</p>
+
+      <h3>Domaines etudies</h3>
+      <ul>
+        <li>Reseaux telluriques</li>
+        <li>Champs electromagnetiques</li>
+        <li>Memoires des murs</li>
+        <li>Eaux souterraines</li>
+        <li>Cheminees cosmo-telluriques</li>
+      </ul>
+
+      <p>Formee aupres de professionnels, j'interviens pour retablir une circulation energetique saine dans les habitations, bureaux, terrains et fermes.</p>
+
+      <div class="prices-row reveal">
+        <div class="price-card">
+          <span class="p-icon">🏠</span>
+          <h4>Maison complete ou terrain</h4>
+          <div class="amount">CHF 300.-</div>
+          <div class="desc">Intervention complete avec diagnostic et harmonisation.</div>
+        </div>
+        <div class="price-card">
+          <span class="p-icon">🚪</span>
+          <h4>Une piece</h4>
+          <div class="amount">CHF 90.-</div>
+          <div class="desc">Diagnostic et harmonisation d'une seule piece.</div>
+        </div>
+      </div>
+
+      <div class="info-box fox reveal">
+        <h4>Devis sur demande</h4>
+        <p>Pour les situations particulieres, contactez-moi via le formulaire de contact.</p>
+      </div>
+
+      <div class="sep reveal"><span>◈</span></div>
+      <h3>Demande de renseignement</h3>
+      <div class="form-grid reveal">
+        <div class="fg-row">
+          <div class="fg"><label>Prenom *</label><input type="text" required></div>
+          <div class="fg"><label>Nom *</label><input type="text" required></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>E-mail *</label><input type="email" required></div>
+          <div class="fg"><label>Telephone *</label><input type="tel" required></div>
+        </div>
+        <div class="fg"><label>Message</label><textarea></textarea></div>
+        <button class="btn btn-primary" type="button" style="align-self:start">Envoyer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FORMATION ============ -->
+  <div class="page" id="pg-formation">
+    <div class="page-header">
+      <div class="hero-eyebrow">Apprentissage</div>
+      <h2>Formation</h2>
+      <p>Decouvrez et developpez vos capacites intuitives.</p>
+    </div>
+    <div class="content">
+      <h3>Formations proposees</h3>
+      <p>Des ateliers et formations pour apprendre les bases de la voyance et du chamanisme, dans un cadre bienveillant et structurant.</p>
+
+      <div class="formation-card reveal">
+        <h3>Initiation a la voyance</h3>
+        <p>Decouvrez les differents supports divinatoires et apprenez a developper votre intuition. Un atelier accessible aux debutants.</p>
+      </div>
+      <div class="formation-card reveal">
+        <h3>Introduction au chamanisme</h3>
+        <p>Apprenez les fondements de la medecine chamanique : voyage au tambour, rencontre avec les esprits aidants, pratiques de guerison energetique.</p>
+      </div>
+      <div class="formation-card reveal">
+        <h3>Atelier tambour chamanique</h3>
+        <p>Pratiquez le voyage chamanique en groupe au son du tambour. Explorez le monde des esprits et developpez vos capacites de perception.</p>
+      </div>
+
+      <div class="info-box fox reveal">
+        <h4>Inscriptions</h4>
+        <p>Pour connaitre les prochaines dates et vous inscrire, contactez-moi par telephone au 079 374 59 83 ou par e-mail a info@renardbleu.ch.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTACT ============ -->
+  <div class="page" id="pg-contact">
+    <div class="page-header">
+      <div class="hero-eyebrow">Renard Bleu</div>
+      <h2>Me contacter</h2>
+      <p>Par telephone ou via le formulaire en ligne.</p>
+    </div>
+    <div class="form-section">
+      <div class="contact-info">
+        <h3>Coordonnees</h3>
+        <a class="ci-row" href="tel:+41793745983">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Telephone</div>
+            <div class="ci-val">+41 79 374 59 83</div>
+          </div>
+        </a>
+        <a class="ci-row" href="mailto:info@renardbleu.ch">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">E-mail</div>
+            <div class="ci-val">info@renardbleu.ch</div>
+          </div>
+        </a>
+        <a class="ci-row" href="https://www.facebook.com/renard.bleu.therapeute" target="_blank">
+          <div class="ci-icon">📘</div>
+          <div>
+            <div class="ci-label">Facebook</div>
+            <div class="ci-val">Renard Bleu</div>
+          </div>
+        </a>
+        <a class="ci-row" href="https://www.instagram.com/renard.bleu.therapeute" target="_blank">
+          <div class="ci-icon">📷</div>
+          <div>
+            <div class="ci-label">Instagram</div>
+            <div class="ci-val">renard.bleu.therapeute</div>
+          </div>
+        </a>
+        <a class="ci-row" href="https://renardbleu.mycommerce.shop/" target="_blank">
+          <div class="ci-icon">🛒</div>
+          <div>
+            <div class="ci-label">Boutique en ligne</div>
+            <div class="ci-val">renardbleu.mycommerce.shop</div>
+          </div>
+        </a>
+      </div>
+      <div class="form-wrap">
+        <h3>Formulaire de contact</h3>
+        <div class="form-grid">
+          <div class="fg-row">
+            <div class="fg"><label>Prenom *</label><input type="text" required id="c-prenom"></div>
+            <div class="fg"><label>Nom *</label><input type="text" required id="c-nom"></div>
+          </div>
+          <div class="fg-row">
+            <div class="fg"><label>E-mail *</label><input type="email" required id="c-email"></div>
+            <div class="fg"><label>Telephone *</label><input type="tel" required id="c-tel"></div>
+          </div>
+          <div class="fg"><label>Message</label><textarea id="c-msg"></textarea></div>
+          <button class="btn btn-primary" type="button" style="align-self:start">Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MODALITES DE PAIEMENT ============ -->
+  <div class="page" id="pg-paiement">
+    <div class="page-header">
+      <div class="hero-eyebrow">Contact</div>
+      <h2>Modalites de Paiement</h2>
+      <p>Plusieurs options pour regler vos consultations.</p>
+    </div>
+    <div class="content">
+      <p>Afin de vous offrir une experience aussi fluide et securisee que possible, voici les moyens de paiement acceptes.</p>
+
+      <div class="pay-grid reveal">
+        <div class="pay-method">
+          <span class="pm-icon">📱</span>
+          <div class="pm-name">TWINT</div>
+        </div>
+        <div class="pay-method">
+          <span class="pm-icon">🏦</span>
+          <div class="pm-name">Virement bancaire</div>
+        </div>
+        <div class="pay-method">
+          <span class="pm-icon">💵</span>
+          <div class="pm-name">Especes</div>
+        </div>
+      </div>
+
+      <div class="info-box reveal">
+        <h4>TWINT</h4>
+        <p>Numero : 079 374 59 83 (Renard Bleu)<br>Solution rapide et securisee depuis votre smartphone.</p>
+      </div>
+
+      <div class="info-box fox reveal">
+        <h4>Virement bancaire (e-banking)</h4>
+        <p>
+          Titulaire : Nathalie Baugin<br>
+          Rue des Fontaines 9A, CH-1427 Bonvillars<br>
+          IBAN : CH57 0076 7000 S547 3943 9<br>
+          Clearing : 767<br>
+          BIC/SWIFT : BCVLCH2LXXX
+        </p>
+      </div>
+
+      <div class="info-box spirit reveal">
+        <h4>Especes</h4>
+        <p>Acceptees pour les consultations en personne.</p>
+      </div>
+
+      <p>Pour toute question sur le paiement, n'hesitez pas a me contacter via la <a href="#" onclick="goTo('contact');return false" style="color:var(--fox)">page de contact</a>.</p>
+    </div>
+  </div>
+
+  <!-- ============ MENTIONS LEGALES ============ -->
+  <div class="page" id="pg-mentions">
+    <div class="page-header">
+      <div class="hero-eyebrow">Contact</div>
+      <h2>Mentions legales</h2>
+    </div>
+    <div class="content">
+      <h3>Editeur du site</h3>
+      <p>Renard Bleu<br>
+      Nathalie Baugin<br>
+      Rue des Fontaines 9A<br>
+      CH-1427 Bonvillars<br>
+      Suisse</p>
+      <p>Telephone : +41 79 374 59 83<br>
+      E-mail : info@renardbleu.ch</p>
+
+      <h3>Hebergement</h3>
+      <p>Ce site est heberge par GitHub Pages.</p>
+
+      <h3>Propriete intellectuelle</h3>
+      <p>L'ensemble du contenu de ce site (textes, images, logo) est la propriete de Renard Bleu. Toute reproduction est interdite sans autorisation prealable.</p>
+
+      <h3>Responsabilite</h3>
+      <p>Les prestations proposees ne se substituent en aucun cas a un avis medical. Elles s'inscrivent dans une demarche complementaire de bien-etre.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-logo">
+      <span>🦊</span> Renard <span>Bleu</span>
+    </div>
+    <div class="ft-links">
+      <a class="ft-link" onclick="goTo('accueil')">Accueil</a>
+      <a class="ft-link" onclick="goTo('voyance')">Voyance</a>
+      <a class="ft-link" onclick="goTo('soins')">Soins Chamaniques</a>
+      <a class="ft-link" onclick="goTo('totem')">Animal Totem</a>
+      <a class="ft-link" onclick="goTo('geobiologie')">Geobiologie</a>
+      <a class="ft-link" onclick="goTo('formation')">Formation</a>
+      <a class="ft-link" onclick="goTo('contact')">Contact</a>
+      <a class="ft-link" onclick="goTo('paiement')">Paiement</a>
+      <a class="ft-link" onclick="goTo('mentions')">Mentions legales</a>
+    </div>
+    <div class="ft-social">
+      <a class="soc-link" href="https://www.facebook.com/renard.bleu.therapeute" target="_blank" aria-label="Facebook">f</a>
+      <a class="soc-link" href="https://www.instagram.com/renard.bleu.therapeute" target="_blank" aria-label="Instagram">ig</a>
+    </div>
+    <div class="ft-copy">&copy; 2026 Renard Bleu. Tous droits reserves.</div>
+  </footer>
+</div>
+
+<script>
+// SPA navigation
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('pg-' + page);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Update nav active state
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    initReveal();
+  }
+}
+
+// Mobile menu
+function toggleMob() {
+  document.getElementById('mobMenu').classList.toggle('show');
+}
+
+// Reveal on scroll
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  els.forEach(el => {
+    el.classList.remove('visible');
+    obs.observe(el);
+  });
+}
+initReveal();
+
+// Smoke / sage particles
+(function() {
+  const canvas = document.getElementById('smoke-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const particles = [];
+  const COUNT = 40;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * w;
+      this.y = h + Math.random() * 100;
+      this.size = Math.random() * 60 + 20;
+      this.speedY = -(Math.random() * 0.3 + 0.1);
+      this.speedX = (Math.random() - 0.5) * 0.2;
+      this.opacity = Math.random() * 0.08 + 0.02;
+      this.life = 0;
+      this.maxLife = Math.random() * 600 + 300;
+      // sage/spirit hue
+      const hues = [120, 140, 260, 280, 25];
+      this.hue = hues[Math.floor(Math.random() * hues.length)];
+    }
+    update() {
+      this.x += this.speedX + Math.sin(this.life * 0.01) * 0.3;
+      this.y += this.speedY;
+      this.life++;
+      if (this.life > this.maxLife || this.y < -100) this.reset();
+    }
+    draw() {
+      const progress = this.life / this.maxLife;
+      const alpha = this.opacity * (1 - progress);
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size * (1 + progress * 0.5), 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${this.hue}, 30%, 60%, ${alpha})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < COUNT; i++) {
+    const p = new Particle();
+    p.life = Math.random() * p.maxLife;
+    p.y = Math.random() * h;
+    particles.push(p);
+  }
+
+  let running = true;
+  function animate() {
+    if (!running) return;
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+
+  // Respect reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    running = false;
+  } else {
+    animate();
+  }
+})();
+</script>
