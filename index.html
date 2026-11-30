@@ -1674,7 +1674,7 @@ initReveal();
 
 
 // Scroll to top button
-(function(){
+document.addEventListener('DOMContentLoaded', function(){
   var btn = document.getElementById('scrollTop');
   if(!btn) return;
   function checkScroll(){
@@ -1683,9 +1683,11 @@ initReveal();
     else btn.classList.remove('show');
   }
   window.addEventListener('scroll', checkScroll, {passive:true});
-  document.addEventListener('scroll', checkScroll, {passive:true});
   checkScroll();
-})();
+  // Also recheck after page navigation
+  var origGoTo = window.goToOriginal;
+  setInterval(checkScroll, 1000);
+});
 </script>
 
   <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Remonter en haut">
