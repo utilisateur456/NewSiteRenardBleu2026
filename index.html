@@ -786,6 +786,7 @@ footer {
 }
 .mob-link:hover { color: var(--fox); }
 .mob-sub {
+  display: block;
   font-size: 1rem;
   color: var(--dim);
   padding: 12px 0 12px 24px;
@@ -799,7 +800,7 @@ footer {
 .mob-subs.open { display: block; }
 .mob-link.has-sub { display: flex; justify-content: space-between; align-items: center; }
 .mob-link.has-sub::after { content: "+"; font-size: 1.2rem; color: var(--dim); transition: transform 0.3s; }
-.mob-link.has-sub.open::after { content: "2"; }
+.mob-link.has-sub.open::after { content: "\2212"; color: var(--fox); }
 
 /* -- VIDEO EMBED CONTAINER -- */
 .video-wrap {
