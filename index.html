@@ -795,6 +795,11 @@ footer {
   transition: color 0.2s;
 }
 .mob-sub:hover { color: var(--fox); }
+.mob-subs { display: none; overflow: hidden; }
+.mob-subs.open { display: block; }
+.mob-link.has-sub { display: flex; justify-content: space-between; align-items: center; }
+.mob-link.has-sub::after { content: "+"; font-size: 1.2rem; color: var(--dim); transition: transform 0.3s; }
+.mob-link.has-sub.open::after { content: "2"; }
 
 /* -- VIDEO EMBED CONTAINER -- */
 .video-wrap {
@@ -1225,16 +1230,22 @@ h1, h2, h3, .hero-title, .hero-video-caption {
   <div class="mob-menu" id="mobMenu">
     <a class="mob-link" onclick="goTo('accueil');toggleMob()">Accueil</a>
     <a class="mob-link" onclick="goTo('voyance');toggleMob()">Voyance &amp; Guidance</a>
-    <a class="mob-link" onclick="goTo('soins');toggleMob()">Soins Chamaniques</a>
-    <a class="mob-sub" onclick="goTo('totem');toggleMob()">Animal Totem</a>
-    <a class="mob-sub" onclick="goTo('pouvoir');toggleMob()">Animal de Pouvoir</a>
-    <a class="mob-sub" onclick="goTo('nettoyage');toggleMob()">Extraction &amp; Recouvrement d'Ames</a>
-    <a class="mob-sub" onclick="goTo('tambour');toggleMob()">Soins au Tambour</a>
+    <a class="mob-link has-sub" onclick="toggleSub(this)">Soins Chamaniques</a>
+    <div class="mob-subs">
+      <a class="mob-sub" onclick="goTo('soins');toggleMob()">Vue d'ensemble</a>
+      <a class="mob-sub" onclick="goTo('totem');toggleMob()">Animal Totem</a>
+      <a class="mob-sub" onclick="goTo('pouvoir');toggleMob()">Animal de Pouvoir</a>
+      <a class="mob-sub" onclick="goTo('nettoyage');toggleMob()">Extraction &amp; Recouvrement d'Ames</a>
+      <a class="mob-sub" onclick="goTo('tambour');toggleMob()">Soins au Tambour</a>
+    </div>
     <a class="mob-link" onclick="goTo('geobiologie');toggleMob()">Geobiologie</a>
     <a class="mob-link" onclick="goTo('formation');toggleMob()">Formations</a>
-    <a class="mob-link" onclick="goTo('contact');toggleMob()">Contact</a>
-    <a class="mob-sub" onclick="goTo('paiement');toggleMob()">Modalites de Paiement</a>
-    <a class="mob-sub" onclick="goTo('mentions');toggleMob()">Mentions legales</a>
+    <a class="mob-link has-sub" onclick="toggleSub(this)">Contact</a>
+    <div class="mob-subs">
+      <a class="mob-sub" onclick="goTo('contact');toggleMob()">Me contacter</a>
+      <a class="mob-sub" onclick="goTo('paiement');toggleMob()">Modalites de Paiement</a>
+      <a class="mob-sub" onclick="goTo('mentions');toggleMob()">Mentions legales</a>
+    </div>
   </div>
 
   <!-- ============ ACCUEIL ============ -->
@@ -1836,6 +1847,14 @@ function goTo(page) {
   }
 }
 
+// Mobile sub-menu accordion
+function toggleSub(el) {
+  var subs = el.nextElementSibling;
+  var wasOpen = subs.classList.contains('open');
+  document.querySelectorAll('.mob-subs').forEach(function(s){ s.classList.remove('open'); });
+  document.querySelectorAll('.mob-link.has-sub').forEach(function(l){ l.classList.remove('open'); });
+  if (!wasOpen) { subs.classList.add('open'); el.classList.add('open'); }
+}
 // Mobile menu
 function toggleMob() {
   document.getElementById('mobMenu').classList.toggle('show');
