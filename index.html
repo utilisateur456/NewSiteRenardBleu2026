@@ -902,6 +902,41 @@ footer {
   }
   #smoke-canvas { display: none; }
 }
+
+/* Scroll to top */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--fox);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+  transform: translateY(12px);
+  z-index: 200;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+.scroll-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.scroll-top:hover {
+  background: var(--fox-light);
+  transform: translateY(-2px);
+}
+@media (max-width: 768px) {
+  .scroll-top { bottom: 20px; right: 16px; width: 40px; height: 40px; }
+}
 </style>
 </head>
 <body>
@@ -1526,7 +1561,7 @@ footer {
       <a class="soc-link" href="https://www.facebook.com/renard.bleu.therapeute" target="_blank" aria-label="Facebook">f</a>
       <a class="soc-link" href="https://www.instagram.com/renard.bleu.therapeute" target="_blank" aria-label="Instagram">ig</a>
     </div>
-    <div class="ft-copy">&copy; 2026 Renard Bleu. Tous droits reserves.</div>
+    <div class="ft-copy">&copy; 2027 Renard Bleu. Tous droits reserves.</div>
   </footer>
 </div>
 
@@ -1636,6 +1671,21 @@ initReveal();
     animate();
   }
 })();
+
+
+// Scroll to top button
+(function(){
+  var btn = document.getElementById('scrollTop');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400) btn.classList.add('show');
+    else btn.classList.remove('show');
+  });
+})();
 </script>
+
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Remonter en haut">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
 </body>
 </html>
