@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Renard Bleu</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Voyance et Médecine Chamanique en Suisse">
@@ -142,7 +147,7 @@ body::before {
   letter-spacing: 0.02em;
 }
 .logo-title span { color: var(--fox); }
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .logo-img { width: 38px; height: 38px; }
   .logo-title { font-size: 1.1rem; }
 }
@@ -814,12 +819,12 @@ footer {
 .sep span { color: var(--sage); font-size: 0.9rem; }
 
 /* -- RESPONSIVE -- */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .srv-grid { grid-template-columns: 1fr 1fr; }
   .form-section { grid-template-columns: 1fr; }
   .two-cols { grid-template-columns: 1fr; }
 }
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .nav-links { display: none; }
   .ham { display: flex; }
   .srv-grid { grid-template-columns: 1fr; }
@@ -898,6 +903,8 @@ footer {
   #smoke-canvas { display: none; }
 }
 </style>
+</head>
+<body>
 
 <canvas id="smoke-canvas"></canvas>
 
@@ -1606,3 +1613,5 @@ initReveal();
   }
 })();
 </script>
+</body>
+</html>
