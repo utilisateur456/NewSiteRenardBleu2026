@@ -786,6 +786,7 @@ footer {
 }
 .mob-link:hover { color: var(--fox); }
 .mob-sub {
+  display: block;
   font-size: 1rem;
   color: var(--dim);
   padding: 12px 0 12px 24px;
@@ -796,7 +797,7 @@ footer {
 }
 .mob-sub:hover { color: var(--fox); }
 .mob-subs { display: none; overflow: hidden; }
-.mob-subs.open { display: block; }
+.mob-subs.open { display: flex; flex-direction: column; }
 .mob-link.has-sub { display: flex; justify-content: space-between; align-items: center; }
 .mob-link.has-sub::after { content: "+"; font-size: 1.2rem; color: var(--dim); transition: transform 0.3s; }
 .mob-link.has-sub.open::after { content: "2"; }
