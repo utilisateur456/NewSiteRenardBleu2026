@@ -1161,21 +1161,22 @@ h1, h2, h3, .hero-title, .hero-video-caption {
   .img-duo img { max-height: 200px; }
 }
 
-    /* Geometric SVG visuals */
-    .section-banner svg, svg.section-banner {
-      width: 100%;
+    /* Geometric SVG visuals - transparent & centered */
+    svg.section-banner, svg.img-reveal {
+      display: block;
+      margin: 1.5rem auto;
+      max-width: 420px;
+      width: 60%;
       height: auto;
-      max-height: 400px;
-      border-radius: 12px;
-      opacity: 0.85;
-      transition: opacity 0.4s ease;
+      opacity: 0.45;
+      transition: opacity 0.5s ease;
     }
-    .section-banner svg:hover, svg.section-banner:hover {
-      opacity: 1;
+    svg.section-banner:hover, svg.img-reveal:hover {
+      opacity: 0.75;
     }
-    svg.img-reveal {
-      width: 100%;
-      height: auto;
+    .img-duo svg.img-reveal {
+      max-width: 220px;
+      width: 50%;
     }
 
 </style>
@@ -1316,8 +1317,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <p>Des consultations adaptees a vos questionnements, dans un cadre respectueux et bienveillant.</p>
     <div class="img-duo img-reveal">
       <svg class="img-reveal" style="border-radius:12px;width:100%;max-width:400px;height:auto;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
-<defs><linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#1c2e59"/></linearGradient></defs>
-<rect width="400" height="500" fill="url(#bg1)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#2199d7" opacity="0.28"/>
 <polygon points="6,231 8.4,235 6,239 3.6,235" fill="#daa24c" opacity="0.27"/>
 <polygon points="333,251 342.0,266 333,281 324.0,266" fill="#30d6e3" opacity="0.34"/>
@@ -1351,8 +1352,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
 <polygon points="217.4,415.4 259.4,428.6 236.0,441.7" fill="#196ccc" opacity="0.85"/>
 </svg>
       <svg class="img-reveal" style="border-radius:12px;width:100%;max-width:400px;height:auto;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
-<defs><linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#2b535e"/></linearGradient></defs>
-<rect width="400" height="500" fill="url(#bg2)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#59e2e6" opacity="0.28"/>
 <polygon points="6,231 8.4,235 6,239 3.6,235" fill="#9defec" opacity="0.27"/>
 <polygon points="333,251 342.0,266 333,281 324.0,266" fill="#daa24c" opacity="0.34"/>
@@ -1442,8 +1443,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h2>Soins Chamaniques</h2>
       <p>Retrouvez votre equilibre energetique grace a des pratiques ancestrales.</p>
     <svg class="section-banner img-reveal " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
-<defs><linearGradient id="bg3" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#1c2e59"/></linearGradient></defs>
-<rect width="900" height="400" fill="url(#bg3)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#2199d7" opacity="0.28"/>
 <polygon points="106,131 108.4,135 106,139 103.6,135" fill="#30d6e3" opacity="0.27"/>
 <polygon points="233,51 242.0,66 233,81 224.0,66" fill="#daa24c" opacity="0.34"/>
@@ -1562,8 +1563,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h2>Extraction &amp; Recouvrement d'Ames</h2>
       <p>Liberez vos espaces de vie des energies perturbatrices.</p>
     <svg class="section-banner img-reveal " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
-<defs><linearGradient id="bg4" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#2b535e"/></linearGradient></defs>
-<rect width="900" height="400" fill="url(#bg4)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#2199d7" opacity="0.28"/>
 <polygon points="106,131 108.4,135 106,139 103.6,135" fill="#30d6e3" opacity="0.27"/>
 <polygon points="233,51 242.0,66 233,81 224.0,66" fill="#2b8cb1" opacity="0.34"/>
@@ -1633,8 +1634,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h2>Soin au Tambour</h2>
       <p>Le tambour chamanique comme outil de guerison et de voyage interieur.</p>
     <svg class="section-banner img-reveal " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
-<defs><linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#5f3019"/></linearGradient></defs>
-<rect width="900" height="400" fill="url(#bg5)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#daa24c" opacity="0.28"/>
 <polygon points="106,131 108.4,135 106,139 103.6,135" fill="#c5792d" opacity="0.27"/>
 <polygon points="233,51 242.0,66 233,81 224.0,66" fill="#2199d7" opacity="0.34"/>
@@ -1717,8 +1718,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <p>Rencontrez votre animal protecteur lors d'une meditation guidee.</p>
     <div class="img-duo img-reveal">
       <svg class="img-reveal" style="border-radius:12px;width:100%;max-width:400px;height:auto;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
-<defs><linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#1c2e59"/></linearGradient></defs>
-<rect width="400" height="500" fill="url(#bg6)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#2199d7" opacity="0.28"/>
 <polygon points="6,231 8.4,235 6,239 3.6,235" fill="#30d6e3" opacity="0.27"/>
 <polygon points="333,251 342.0,266 333,281 324.0,266" fill="#1f57aa" opacity="0.34"/>
@@ -1764,8 +1765,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
 <polygon points="182.9,394.4 154.8,360.5 181.6,362.2" fill="#196ccc" opacity="0.85"/>
 </svg>
       <svg class="img-reveal" style="border-radius:12px;width:100%;max-width:400px;height:auto;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
-<defs><linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#2b535e"/></linearGradient></defs>
-<rect width="400" height="500" fill="url(#bg7)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#daa24c" opacity="0.28"/>
 <polygon points="6,231 8.4,235 6,239 3.6,235" fill="#c5792d" opacity="0.27"/>
 <polygon points="333,251 342.0,266 333,281 324.0,266" fill="#2199d7" opacity="0.34"/>
@@ -1834,8 +1835,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h2>Mon Animal de Pouvoir</h2>
       <p>Restaurez votre lien avec votre esprit gardien.</p>
     <svg class="section-banner img-reveal " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
-<defs><linearGradient id="bg8" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#2b535e"/></linearGradient></defs>
-<rect width="900" height="400" fill="url(#bg8)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#2199d7" opacity="0.28"/>
 <polygon points="106,131 108.4,135 106,139 103.6,135" fill="#daa24c" opacity="0.27"/>
 <polygon points="233,51 242.0,66 233,81 224.0,66" fill="#30d6e3" opacity="0.34"/>
@@ -1925,8 +1926,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h2>Geobiologie</h2>
       <p>Harmoniser les lieux pour le bien-etre.</p>
     <svg class="img-reveal section-banner-wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
-<defs><linearGradient id="bg9" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#1c2e59"/></linearGradient></defs>
-<rect width="900" height="400" fill="url(#bg9)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#2199d7" opacity="0.28"/>
 <polygon points="106,131 108.4,135 106,139 103.6,135" fill="#30d6e3" opacity="0.27"/>
 <polygon points="233,51 242.0,66 233,81 224.0,66" fill="#daa24c" opacity="0.34"/>
@@ -2023,8 +2024,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h2>Formations</h2>
       <p>Decouvrez et maitrisez l'art divinatoire dans un cadre bienveillant et structure.</p>
     <svg class="section-banner img-reveal " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
-<defs><linearGradient id="bg10" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#1c2e59"/></linearGradient></defs>
-<rect width="900" height="400" fill="url(#bg10)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#2199d7" opacity="0.28"/>
 <polygon points="106,131 108.4,135 106,139 103.6,135" fill="#daa24c" opacity="0.27"/>
 <polygon points="233,51 242.0,66 233,81 224.0,66" fill="#c5792d" opacity="0.34"/>
@@ -2079,8 +2080,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <!-- ORACLE DU PETIT LENORMAND -->
       <div class="formation-card reveal" style="margin-top:32px;">
         <svg class="section-banner img-reveal " style="border-radius:12px;margin-bottom:18px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
-<defs><linearGradient id="bg11" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#1c2e59"/></linearGradient></defs>
-<rect width="400" height="300" fill="url(#bg11)"/>
+
+
 <polygon points="27,155 32.4,164 27,173 21.6,164" fill="#daa24c" opacity="0.28"/>
 <polygon points="6,231 8.4,235 6,239 3.6,235" fill="#c5792d" opacity="0.27"/>
 <polygon points="333,51 342.0,66 333,81 324.0,66" fill="#2199d7" opacity="0.34"/>
@@ -2122,8 +2123,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <!-- TAROT RIDER-WAITE -->
       <div class="formation-card reveal" style="margin-top:32px;">
         <svg class="section-banner img-reveal " style="border-radius:12px;margin-bottom:18px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
-<defs><linearGradient id="bg12" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#2b535e"/></linearGradient></defs>
-<rect width="400" height="300" fill="url(#bg12)"/>
+
+
 <polygon points="27,155 32.4,164 27,173 21.6,164" fill="#30d6e3" opacity="0.28"/>
 <polygon points="6,231 8.4,235 6,239 3.6,235" fill="#daa24c" opacity="0.27"/>
 <polygon points="333,51 342.0,66 333,81 324.0,66" fill="#c5792d" opacity="0.34"/>
@@ -2202,8 +2203,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h2>Me contacter</h2>
       <p>Par telephone ou via le formulaire en ligne.</p>
     <svg class="section-banner img-reveal " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
-<defs><linearGradient id="bg13" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#2b535e"/></linearGradient></defs>
-<rect width="900" height="400" fill="url(#bg13)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#2199d7" opacity="0.28"/>
 <polygon points="106,131 108.4,135 106,139 103.6,135" fill="#daa24c" opacity="0.27"/>
 <polygon points="233,51 242.0,66 233,81 224.0,66" fill="#30d6e3" opacity="0.34"/>
@@ -2307,8 +2308,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h2>Modalites de Paiement</h2>
       <p>Plusieurs options pour regler vos consultations.</p>
     <svg class="section-banner img-reveal " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
-<defs><linearGradient id="bg14" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#1c2e59"/></linearGradient></defs>
-<rect width="900" height="400" fill="url(#bg14)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#daa24c" opacity="0.28"/>
 <polygon points="106,131 108.4,135 106,139 103.6,135" fill="#c5792d" opacity="0.27"/>
 <polygon points="233,51 242.0,66 233,81 224.0,66" fill="#2199d7" opacity="0.34"/>
@@ -2404,8 +2405,8 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       CH-1427 Bonvillars<br>
       Suisse</p>
     <svg class="section-banner img-reveal " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400">
-<defs><linearGradient id="bg15" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#20272c"/><stop offset="100%" stop-color="#1c2e59"/></linearGradient></defs>
-<rect width="900" height="400" fill="url(#bg15)"/>
+
+
 <polygon points="27,255 32.4,264 27,273 21.6,264" fill="#2199d7" opacity="0.28"/>
 <polygon points="106,131 108.4,135 106,139 103.6,135" fill="#daa24c" opacity="0.27"/>
 <polygon points="233,51 242.0,66 233,81 224.0,66" fill="#2199d7" opacity="0.34"/>
