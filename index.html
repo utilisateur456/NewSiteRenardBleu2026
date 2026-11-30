@@ -11,12 +11,12 @@
   --parch: #EDE7DC;
   --deep: #2B3A42;
   --deep2: #3D4F58;
-  --fox: #2E6BA8;
-  --fox-light: #4A8DC4;
-  --sage: #5B8FA8;
-  --sage-light: #7CB0C8;
-  --spirit: #6B7EC8;
-  --spirit-light: #A99DDC;
+  --fox: #1C6BC1;
+  --fox-light: #50D5E6;
+  --sage: #3A9CC8;
+  --sage-light: #7DD4E8;
+  --spirit: #142B76;
+  --spirit-light: #3A5AA0;
   --text: #3A3A3A;
   --dim: #7A7568;
   --faint: #C5BFB4;
@@ -33,12 +33,12 @@
     --parch: #252B30;
     --deep: #E4DED4;
     --deep2: #BFB8AC;
-    --fox: #4A8DC4;
-    --fox-light: #6AAAD8;
-    --sage: #7CB0C8;
-    --sage-light: #9CC8DC;
-    --spirit: #8B9DDC;
-    --spirit-light: #BFB5E8;
+    --fox: #50D5E6;
+    --fox-light: #7DE0EE;
+    --sage: #50D5E6;
+    --sage-light: #7DE0EE;
+    --spirit: #3A5AA0;
+    --spirit-light: #5B7EC0;
     --text: #D4CEC4;
     --dim: #9A9488;
     --faint: #3A3832;
@@ -52,12 +52,12 @@
   --parch: #252B30;
   --deep: #E4DED4;
   --deep2: #BFB8AC;
-  --fox: #4A8DC4;
-  --fox-light: #6AAAD8;
-  --sage: #7CB0C8;
-  --sage-light: #9CC8DC;
-  --spirit: #8B9DDC;
-  --spirit-light: #BFB5E8;
+  --fox: #50D5E6;
+  --fox-light: #7DE0EE;
+  --sage: #50D5E6;
+  --sage-light: #7DE0EE;
+  --spirit: #3A5AA0;
+  --spirit-light: #5B7EC0;
   --text: #D4CEC4;
   --dim: #9A9488;
   --faint: #3A3832;
@@ -470,7 +470,7 @@ h1.hero-title .accent { color: var(--fox); }
   border-bottom: 1px solid var(--border);
 }
 .content ul li::before {
-  content: '◈';
+  content: '◇';
   position: absolute;
   left: 0;
   color: var(--sage);
@@ -919,32 +919,32 @@ footer {
 
       <div class="srv-grid">
         <div class="srv-card reveal" onclick="goTo('voyance')">
-          <span class="srv-icon">🔮</span>
+          <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><path d="M12 3v0M8.5 5.5l-.5-.5M15.5 5.5l.5-.5"/><path d="M7 17h10l1 3H6l1-3z"/><path d="M9 10c1-2 3-3 5-2"/></svg></span>
           <h3>Voyance</h3>
           <p>Consultations en presentiel, par telephone ou en video pour eclairer vos questionnements.</p>
         </div>
         <div class="srv-card reveal" onclick="goTo('soins')">
-          <span class="srv-icon">🪶</span>
+          <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L4 20M16 4c-2 2-2 6-1 10M20 4c-2 4-6 6-10 7M20 4c0 4-2 8-5 11M8 14c-1 1-2 3-2 5"/></svg></span>
           <h3>Soins Chamaniques</h3>
           <p>Extraction chamanique et recouvrement d'ame au son du tambour sacre.</p>
         </div>
         <div class="srv-card reveal" onclick="goTo('totem')">
-          <span class="srv-icon">🐺</span>
+          <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l3 9h10l3-9"/><path d="M7 13c0 4 2 7 5 7s5-3 5-7"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M10 14l2 2 2-2"/></svg></span>
           <h3>Animal Totem</h3>
           <p>Decouvrez votre animal protecteur lors d'une meditation guidee au tambour.</p>
         </div>
         <div class="srv-card reveal" onclick="goTo('geobiologie')">
-          <span class="srv-icon">🌿</span>
+          <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12c0-5 7-8 7-8s7 3 7 8c0 3-3 5-7 5s-7-2-7-5z"/><path d="M12 8c-2 2-3 5-3 8M12 8c2 2 3 5 3 8"/></svg></span>
           <h3>Geobiologie</h3>
           <p>Harmonisez les energies de votre lieu de vie ou de travail.</p>
         </div>
         <div class="srv-card reveal" onclick="goTo('nettoyage')">
-          <span class="srv-icon">✨</span>
+          <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span>
           <h3>Nettoyage Energetique</h3>
           <p>Liberez vos espaces des energies anciennes et retrouvez la serenite.</p>
         </div>
         <div class="srv-card reveal" onclick="goTo('formation')">
-          <span class="srv-icon">📖</span>
+          <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6c2 0 4 1 4 3v13c0-1.5-1.5-2-3-2H2z"/><path d="M22 4h-6c-2 0-4 1-4 3v13c0-1.5 1.5-2 3-2h7z"/></svg></span>
           <h3>Formation</h3>
           <p>Apprenez les bases de la voyance et du chamanisme.</p>
         </div>
@@ -979,19 +979,19 @@ footer {
 
       <div class="prices-row reveal">
         <div class="price-card">
-          <span class="p-icon">🔮</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><path d="M12 3v0M8.5 5.5l-.5-.5M15.5 5.5l.5-.5"/><path d="M7 17h10l1 3H6l1-3z"/><path d="M9 10c1-2 3-3 5-2"/></svg></span>
           <h4>Voyance en presentiel ou telephone</h4>
           <div class="amount">CHF 90.-</div>
           <div class="desc">Seance approfondie d'1 heure, en face a face ou par telephone.</div>
         </div>
         <div class="price-card">
-          <span class="p-icon">🎥</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span>
           <h4>Question specifique / reponse en video</h4>
           <div class="amount">CHF 30.-</div>
           <div class="desc">Reponse detaillee en video pour une question precise.</div>
         </div>
         <div class="price-card">
-          <span class="p-icon">✉️</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 4l10 8 10-8"/></svg></span>
           <h4>Question specifique / reponse par e-mail</h4>
           <div class="amount">CHF 30.-</div>
           <div class="desc">Reponse detaillee par courriel. Discrete et approfondie.</div>
@@ -1045,7 +1045,7 @@ footer {
 
       <div class="prices-row reveal">
         <div class="price-card">
-          <span class="p-icon">🪶</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L4 20M16 4c-2 2-2 6-1 10M20 4c-2 4-6 6-10 7M20 4c0 4-2 8-5 11M8 14c-1 1-2 3-2 5"/></svg></span>
           <h4>Soin chamanique</h4>
           <div class="amount">CHF 90.-</div>
           <div class="desc">Seance complete avec extraction et/ou recouvrement d'ame.</div>
@@ -1091,7 +1091,7 @@ footer {
 
       <div class="prices-row reveal">
         <div class="price-card">
-          <span class="p-icon">✨</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span>
           <h4>Nettoyage energetique / Retrait d'entites</h4>
           <div class="amount">CHF 150.-</div>
           <div class="desc">Intervention complete a domicile ou a distance.</div>
@@ -1119,7 +1119,7 @@ footer {
 
       <div class="prices-row reveal">
         <div class="price-card">
-          <span class="p-icon">🥁</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.66 3.58 3 8 3s8-1.34 8-3V8"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></span>
           <h4>Soin au Tambour</h4>
           <div class="amount">CHF 90.-</div>
           <div class="desc">Seance complete avec voyage chamanique.</div>
@@ -1142,7 +1142,7 @@ footer {
 
       <div class="prices-row reveal">
         <div class="price-card">
-          <span class="p-icon">🐺</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l3 9h10l3-9"/><path d="M7 13c0 4 2 7 5 7s5-3 5-7"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M10 14l2 2 2-2"/></svg></span>
           <h4>Decouverte de l'animal totem</h4>
           <div class="amount">CHF 90.-</div>
           <div class="desc">Seance de meditation de 30 min. minimum au son du tambour.</div>
@@ -1170,7 +1170,7 @@ footer {
 
       <div class="prices-row reveal">
         <div class="price-card">
-          <span class="p-icon">🦅</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2-3 5-5 10-5 4 0 7 1 10 5-3 0-5 2-5 5 0 2 1 4 3 5-3 0-6-1-8-4l-4 6"/><circle cx="15" cy="8" r="1" fill="currentColor"/></svg></span>
           <h4>Restauration de l'animal de pouvoir</h4>
           <div class="amount">CHF 90.-</div>
           <div class="desc">Seance de meditation profonde au tambour chamanique.</div>
@@ -1203,13 +1203,13 @@ footer {
 
       <div class="prices-row reveal">
         <div class="price-card">
-          <span class="p-icon">🏠</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span>
           <h4>Maison complete ou terrain</h4>
           <div class="amount">CHF 300.-</div>
           <div class="desc">Intervention complete avec diagnostic et harmonisation.</div>
         </div>
         <div class="price-card">
-          <span class="p-icon">🚪</span>
+          <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg></span>
           <h4>Une piece</h4>
           <div class="amount">CHF 90.-</div>
           <div class="desc">Diagnostic et harmonisation d'une seule piece.</div>
@@ -1280,35 +1280,35 @@ footer {
       <div class="contact-info">
         <h3>Coordonnees</h3>
         <a class="ci-row" href="tel:+41793745983">
-          <div class="ci-icon">📞</div>
+          <div class="ci-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
           <div>
             <div class="ci-label">Telephone</div>
             <div class="ci-val">+41 79 374 59 83</div>
           </div>
         </a>
         <a class="ci-row" href="mailto:info@renardbleu.ch">
-          <div class="ci-icon">✉️</div>
+          <div class="ci-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 4l10 8 10-8"/></svg></div>
           <div>
             <div class="ci-label">E-mail</div>
             <div class="ci-val">info@renardbleu.ch</div>
           </div>
         </a>
         <a class="ci-row" href="https://www.facebook.com/renard.bleu.therapeute" target="_blank">
-          <div class="ci-icon">📘</div>
+          <div class="ci-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
           <div>
             <div class="ci-label">Facebook</div>
             <div class="ci-val">Renard Bleu</div>
           </div>
         </a>
         <a class="ci-row" href="https://www.instagram.com/renard.bleu.therapeute" target="_blank">
-          <div class="ci-icon">📷</div>
+          <div class="ci-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg></div>
           <div>
             <div class="ci-label">Instagram</div>
             <div class="ci-val">renard.bleu.therapeute</div>
           </div>
         </a>
         <a class="ci-row" href="https://renardbleu.mycommerce.shop/" target="_blank">
-          <div class="ci-icon">🛒</div>
+          <div class="ci-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
           <div>
             <div class="ci-label">Boutique en ligne</div>
             <div class="ci-val">renardbleu.mycommerce.shop</div>
@@ -1345,15 +1345,15 @@ footer {
 
       <div class="pay-grid reveal">
         <div class="pay-method">
-          <span class="pm-icon">📱</span>
+          <span class="pm-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg></span>
           <div class="pm-name">TWINT</div>
         </div>
         <div class="pay-method">
-          <span class="pm-icon">🏦</span>
+          <span class="pm-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M12 3l9 7H3z"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8"/></svg></span>
           <div class="pm-name">Virement bancaire</div>
         </div>
         <div class="pay-method">
-          <span class="pm-icon">💵</span>
+          <span class="pm-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></span>
           <div class="pm-name">Especes</div>
         </div>
       </div>
@@ -1499,7 +1499,7 @@ initReveal();
       this.life = 0;
       this.maxLife = Math.random() * 600 + 300;
       // sage/spirit hue
-      const hues = [120, 140, 260, 280, 25];
+      const hues = [190, 200, 210, 220, 240];
       this.hue = hues[Math.floor(Math.random() * hues.length)];
     }
     update() {
