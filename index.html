@@ -813,7 +813,7 @@ footer {
 .mob-link.has-sub.open::after { content: "2"; }
 
 /* -- VIDEO EMBED CONTAINER -- */
-.video-wrap {
+.vidéo-wrap {
   position: relative;
   padding-bottom: 56.25%;
   height: 0;
@@ -1060,8 +1060,8 @@ footer {
 }
 
 
-/* Video hero */
-.hero-video-wrap {
+/* Vidéo hero */
+.hero-vidéo-wrap {
   position: relative;
   width: 100%;
   height: 420px;
@@ -1070,19 +1070,19 @@ footer {
   margin: 40px 0 32px;
   box-shadow: 0 16px 64px rgba(0,0,0,0.25);
 }
-.hero-video-wrap video {
+.hero-vidéo-wrap vidéo {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.hero-video-wrap::after {
+.hero-vidéo-wrap::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(135deg, rgba(28,107,193,0.3) 0%, rgba(20,43,118,0.5) 100%);
   pointer-events: none;
 }
-.hero-video-caption {
+.hero-vidéo-caption {
   position: absolute;
   bottom: 28px;
   left: 32px;
@@ -1115,13 +1115,13 @@ footer {
   opacity: 1;
 }
 @media (max-width: 768px) {
-  .hero-video-wrap { height: 260px; border-radius: 16px; margin: 24px 0; }
-  .hero-video-caption { font-size: 1rem; bottom: 16px; left: 16px; right: 16px; }
+  .hero-vidéo-wrap { height: 260px; border-radius: 16px; margin: 24px 0; }
+  .hero-vidéo-caption { font-size: 1rem; bottom: 16px; left: 16px; right: 16px; }
 }
 
 
 /* Amatry font for headings */
-h1, h2, h3, .hero-title, .hero-video-caption {
+h1, h2, h3, .hero-title, .hero-vidéo-caption {
   font-family: 'Amatry', -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', sans-serif;
 }
 
@@ -1218,17 +1218,17 @@ h1, h2, h3, .hero-title, .hero-video-caption {
         <div class="dropdown">
           <a class="drop-link" onclick="goTo('totem')">Animal Totem</a>
           <a class="drop-link" onclick="goTo('pouvoir')">Animal de Pouvoir</a>
-          <a class="drop-link" onclick="goTo('nettoyage')">Extraction &amp; Recouvrement d'Ames</a>
+          <a class="drop-link" onclick="goTo('nettoyage')">Extraction &amp; Recouvrement d'Âmes</a>
           <a class="drop-link" onclick="goTo('tambour')">Soins au Tambour</a>
         </div>
       </li>
-      <li class="nav-item"><a class="nav-link" onclick="goTo('geobiologie')">Geobiologie</a></li>
+      <li class="nav-item"><a class="nav-link" onclick="goTo('géobiologie')">Géobiologie</a></li>
       <li class="nav-item"><a class="nav-link" onclick="goTo('formation')">Formations</a></li>
       <li class="nav-item">
         <a class="nav-link" onclick="goTo('contact')">Contact</a>
         <div class="dropdown">
-          <a class="drop-link" onclick="goTo('paiement')">Modalites de Paiement</a>
-          <a class="drop-link" onclick="goTo('mentions')">Mentions legales</a>
+          <a class="drop-link" onclick="goTo('paiement')">Modalités de Paiement</a>
+          <a class="drop-link" onclick="goTo('mentions')">Mentions légales</a>
         </div>
       </li>
     </ul>
@@ -1246,16 +1246,16 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <a class="mob-sub" onclick="goTo('soins');toggleMob()">Vue d'ensemble</a>
       <a class="mob-sub" onclick="goTo('totem');toggleMob()">Animal Totem</a>
       <a class="mob-sub" onclick="goTo('pouvoir');toggleMob()">Animal de Pouvoir</a>
-      <a class="mob-sub" onclick="goTo('nettoyage');toggleMob()">Extraction &amp; Recouvrement d'Ames</a>
+      <a class="mob-sub" onclick="goTo('nettoyage');toggleMob()">Extraction &amp; Recouvrement d'Âmes</a>
       <a class="mob-sub" onclick="goTo('tambour');toggleMob()">Soins au Tambour</a>
     </div>
-    <a class="mob-link" onclick="goTo('geobiologie');toggleMob()">Geobiologie</a>
+    <a class="mob-link" onclick="goTo('géobiologie');toggleMob()">Géobiologie</a>
     <a class="mob-link" onclick="goTo('formation');toggleMob()">Formations</a>
     <a class="mob-link has-sub" onclick="toggleSub(this)">Contact</a>
     <div class="mob-subs">
       <a class="mob-sub" onclick="goTo('contact');toggleMob()">Me contacter</a>
-      <a class="mob-sub" onclick="goTo('paiement');toggleMob()">Modalites de Paiement</a>
-      <a class="mob-sub" onclick="goTo('mentions');toggleMob()">Mentions legales</a>
+      <a class="mob-sub" onclick="goTo('paiement');toggleMob()">Modalités de Paiement</a>
+      <a class="mob-sub" onclick="goTo('mentions');toggleMob()">Mentions légales</a>
     </div>
   </div>
 
@@ -1269,7 +1269,7 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h1 class="hero-title">Renard <span class="accent">Bleu</span></h1>
       <p class="hero-slogan">Voyance &middot; Médecine Chamanique &middot; Géobiologie &middot; Formations</p>
       <div class="hero-rule"></div>
-      <p class="hero-sub">Un espace bienveillant pour eclairer votre chemin de vie, entre voyance intuitive et sagesse chamanique.</p>
+      <p class="hero-sub">Un espace bienveillant pour éclairer votre chemin de vie, entre voyance intuitive et sagesse chamanique.</p>
       <div class="hero-buttons">
         <a class="btn btn-primary" onclick="goTo('voyance')">Voyance &amp; Guidance</a>
         <a class="btn btn-outline" onclick="goTo('soins')">Soins Chamaniques</a>
@@ -1280,33 +1280,33 @@ h1, h2, h3, .hero-title, .hero-video-caption {
     <div class="services-section">
       <div class="section-label reveal">Ce que je vous propose</div>
       <h2 class="section-title reveal">Mes pratiques</h2>
-      <p class="section-lead reveal">Chaque soin est adapte a votre situation, dans le respect de votre libre arbitre et de votre rythme.</p>
+      <p class="section-lead reveal">Chaque soin est adapté à votre situation, dans le respect de votre libre arbitre et de votre rythme.</p>
 
       <div class="srv-grid">
         <div class="srv-card reveal" onclick="goTo('voyance')">
           <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><path d="M12 3v0M8.5 5.5l-.5-.5M15.5 5.5l.5-.5"/><path d="M7 17h10l1 3H6l1-3z"/><path d="M9 10c1-2 3-3 5-2"/></svg></span>
           <h3>Voyance</h3>
-          <p>Consultations en presentiel, par telephone ou en video pour eclairer vos questionnements.</p>
+          <p>Consultations en présentiel, par téléphone ou en vidéo pour éclairer vos questionnements.</p>
         </div>
         <div class="srv-card reveal" onclick="goTo('soins')">
           <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L4 20M16 4c-2 2-2 6-1 10M20 4c-2 4-6 6-10 7M20 4c0 4-2 8-5 11M8 14c-1 1-2 3-2 5"/></svg></span>
           <h3>Soins Chamaniques</h3>
-          <p>Extraction chamanique et recouvrement d'ame au son du tambour sacre.</p>
+          <p>Extraction chamanique et recouvrement d'âme au son du tambour sacré.</p>
         </div>
         <div class="srv-card reveal" onclick="goTo('totem')">
           <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l3 9h10l3-9"/><path d="M7 13c0 4 2 7 5 7s5-3 5-7"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M10 14l2 2 2-2"/></svg></span>
           <h3>Animal Totem</h3>
-          <p>Decouvrez votre animal protecteur lors d'une meditation guidee au tambour.</p>
+          <p>Découvrez votre animal protecteur lors d'une méditation guidée au tambour.</p>
         </div>
-        <div class="srv-card reveal" onclick="goTo('geobiologie')">
+        <div class="srv-card reveal" onclick="goTo('géobiologie')">
           <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12c0-5 7-8 7-8s7 3 7 8c0 3-3 5-7 5s-7-2-7-5z"/><path d="M12 8c-2 2-3 5-3 8M12 8c2 2 3 5 3 8"/></svg></span>
-          <h3>Geobiologie</h3>
-          <p>Harmonisez les energies de votre lieu de vie ou de travail.</p>
+          <h3>Géobiologie</h3>
+          <p>Harmonisez les énergies de votre lieu de vie ou de travail.</p>
         </div>
         <div class="srv-card reveal" onclick="goTo('nettoyage')">
           <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span>
-          <h3>Nettoyage Energetique</h3>
-          <p>Liberez vos espaces des energies anciennes et retrouvez la serenite.</p>
+          <h3>Nettoyage Énergétique</h3>
+          <p>Liberez vos espaces des énergies anciennes et retrouvez la sérénité.</p>
         </div>
         <div class="srv-card reveal" onclick="goTo('formation')">
           <span class="srv-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6c2 0 4 1 4 3v13c0-1.5-1.5-2-3-2H2z"/><path d="M22 4h-6c-2 0-4 1-4 3v13c0-1.5 1.5-2 3-2h7z"/></svg></span>
@@ -1316,17 +1316,17 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       </div>
     </div>
 
-    <!-- Section temoignage / intro -->
+    <!-- Section témoignage / intro -->
     <div class="content">
       <div class="sep reveal"><span>◈</span></div>
       <div class="reveal">
         <h3>Un service de voyance bienveillant</h3>
-        <p>Fort de mon experience dans l'animation d'emissions televisees consacrees a la voyance, je mets mon don au service de vos interrogations. Mes consultations sont dispensees avec bienveillance et sans complaisance.</p>
-        <p>Je vous offre des perspectives et des conseils eclaires, vous aidant a aborder l'avenir avec serenite, tout en preservant votre libre arbitre.</p>
+        <p>Fort de mon expérience dans l'animation d'emissions televisees consacrées à la voyance, je mets mon don au service de vos interrogations. Mes consultations sont dispensees avec bienveillance et sans complaisance.</p>
+        <p>Je vous offre des perspectives et des conseils éclairés, vous aidant à aborder l'avenir avec sérénité, tout en preservant votre libre arbitre.</p>
       </div>
       <div class="info-box fox reveal">
         <h4>Contactez-moi</h4>
-        <p>Telephone : +41 79 374 59 83<br>Email : info@renardbleu.ch</p>
+        <p>Téléphone : +41 79 374 59 83<br>Email : info@renardbleu.ch</p>
       </div>
     </div>
   </div>
@@ -1336,33 +1336,33 @@ h1, h2, h3, .hero-title, .hero-video-caption {
     <div class="page-header">
       <div class="hero-eyebrow">Renard Bleu</div>
       <h2>Voyance &amp; Guidance</h2>
-      <p>Des consultations adaptees a vos questionnements, dans un cadre respectueux et bienveillant.</p>
+      <p>Des consultations adaptées à vos questionnements, dans un cadre respectueux et bienveillant.</p>
     <div class="img-duo img-reveal">
                 </div>
 
     </div>
     <div class="content">
-      <h3>Des reponses a vos questions de vie</h3>
-      <p>Que ce soit pour une question precise ou une consultation approfondie, je vous accompagne avec bienveillance. Chaque seance est unique et adaptee a votre situation personnelle.</p>
+      <h3>Des réponses à vos questions de vie</h3>
+      <p>Que ce soit pour une question précise ou une consultation approfondie, je vous accompagne avec bienveillance. Chaque séance est unique et adaptée à votre situation personnelle.</p>
 
       <div class="prices-row reveal">
         <div class="price-card">
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><path d="M12 3v0M8.5 5.5l-.5-.5M15.5 5.5l.5-.5"/><path d="M7 17h10l1 3H6l1-3z"/><path d="M9 10c1-2 3-3 5-2"/></svg></span>
-          <h4>Voyance en presentiel ou telephone</h4>
+          <h4>Voyance en présentiel ou téléphone</h4>
           <div class="amount">CHF 90.-</div>
-          <div class="desc">Seance approfondie d'1 heure, en face a face ou par telephone.</div>
+          <div class="desc">Séance approfondie d'1 heure, en face à face ou par téléphone.</div>
         </div>
         <div class="price-card">
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span>
-          <h4>Question specifique / reponse en videos WhatsApp</h4>
+          <h4>Question spécifique / réponse en vidéos WhatsApp</h4>
           <div class="amount">CHF 30.-</div>
-          <div class="desc">Reponse detaillee en videos WhatsApp pour une question precise.</div>
+          <div class="desc">Réponse détaillée en vidéos WhatsApp pour une question précise.</div>
         </div>
         <div class="price-card">
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 4l10 8 10-8"/></svg></span>
-          <h4>Question specifique / reponse par e-mail</h4>
+          <h4>Question spécifique / réponse par e-mail</h4>
           <div class="amount">CHF 30.-</div>
-          <div class="desc">Reponse detaillee par courriel. Discrete et approfondie.</div>
+          <div class="desc">Réponse détaillée par courriel. Discrète et approfondie.</div>
         </div>
       </div>
 
@@ -1371,18 +1371,18 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h3>Demande de rendez-vous</h3>
       <div class="form-grid reveal">
         <div class="fg">
-          <label>Civilite</label>
+          <label>Civilité</label>
           <select id="voyance-civ"><option>Choisissez</option><option>Mme</option><option>M.</option></select>
         </div>
         <div class="fg-row">
-          <div class="fg"><label>Prenom *</label><input type="text" required></div>
+          <div class="fg"><label>Prénom *</label><input type="text" required></div>
           <div class="fg"><label>Nom *</label><input type="text" required></div>
         </div>
         <div class="fg-row">
           <div class="fg"><label>E-mail *</label><input type="email" required></div>
-          <div class="fg"><label>Telephone *</label><input type="tel" required></div>
+          <div class="fg"><label>Téléphone *</label><input type="tel" required></div>
         </div>
-        <div class="fg"><label>Message</label><textarea placeholder="Decrivez votre demande..."></textarea></div>
+        <div class="fg"><label>Message</label><textarea placeholder="Décrivez votre demande..."></textarea></div>
         <button class="btn btn-primary" type="button" style="align-self:start">Envoyer ma demande</button>
       </div>
     </div>
@@ -1393,22 +1393,22 @@ h1, h2, h3, .hero-title, .hero-video-caption {
     <div class="page-header">
       <div class="hero-eyebrow">Médecine Chamanique</div>
       <h2>Soins Chamaniques</h2>
-      <p>Retrouvez votre equilibre energetique grace a des pratiques ancestrales.</p>
+      <p>Retrouvez votre équilibre énergétique grâce à des pratiques ancestrales.</p>
     
     </div>
     <div class="content">
       <h3>Comprendre les soins chamaniques</h3>
-      <p>Selon les chamans, la maladie et les difficultes de vie peuvent venir d'energies nefastes, envoyees de l'exterieur ou creees par la souffrance interieure : culpabilite, amertume, tristesse. Apres un choc, l'ame peut perdre de son energie et se fragmenter.</p>
-      <p>Les symptomes incluent la fatigue, la depression, des difficultes emotionnelles et des desequilibres chroniques.</p>
+      <p>Selon les chamans, la maladie et les difficultés de vie peuvent venir d'énergies néfastes, envoyées de l'extérieur ou créées par la souffrance intérieure : culpabilité, amertume, tristesse. Après un choc, l'âme peut perdre de son énergie et se fragmenter.</p>
+      <p>Les symptômes incluent la fatigue, la dépression, des difficultés émotionnelles et des déséquilibres chroniques.</p>
 
       <div class="two-cols reveal">
         <div class="info-box">
           <h4>Extraction chamanique</h4>
-          <p>Retrait de la mauvaise energie du corps, qui est ensuite "recrachee" dans un recipient d'eau, afin de purifier votre champ energetique.</p>
+          <p>Retrait de la mauvaise énergie du corps, qui est ensuite "recrachée" dans un récipient d'eau, afin de purifier votre champ énergétique.</p>
         </div>
         <div class="info-box spirit">
-          <h4>Recouvrement de bouts d'ame</h4>
-          <p>Reformer l'unite energetique de l'ame lors de meditations profondes au son du tambour chamanique.</p>
+          <h4>Recouvrement de bouts d'âme</h4>
+          <p>Reformer l'unité énergétique de l'âme lors de méditations profondes au son du tambour chamanique.</p>
         </div>
       </div>
 
@@ -1417,7 +1417,7 @@ h1, h2, h3, .hero-title, .hero-video-caption {
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L4 20M16 4c-2 2-2 6-1 10M20 4c-2 4-6 6-10 7M20 4c0 4-2 8-5 11M8 14c-1 1-2 3-2 5"/></svg></span>
           <h4>Soin chamanique</h4>
           <div class="amount">CHF 90.-</div>
-          <div class="desc">Seance complete avec extraction et/ou recouvrement d'ame.</div>
+          <div class="desc">Séance complète avec extraction et/ou recouvrement d'âme.</div>
         </div>
       </div>
 
@@ -1426,15 +1426,15 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h3>Demande de rendez-vous</h3>
       <div class="form-grid reveal">
         <div class="fg">
-          <label>Civilite</label>
+          <label>Civilité</label>
           <select><option>Choisissez</option><option>Mme</option><option>M.</option></select>
         </div>
         <div class="fg-row">
-          <div class="fg"><label>Prenom *</label><input type="text" required></div>
+          <div class="fg"><label>Prénom *</label><input type="text" required></div>
           <div class="fg"><label>Nom *</label><input type="text" required></div>
         </div>
         <div class="fg-row">
-          <div class="fg"><label>Telephone *</label><input type="tel" required></div>
+          <div class="fg"><label>Téléphone *</label><input type="tel" required></div>
           <div class="fg"><label>E-mail *</label><input type="email" required></div>
         </div>
         <div class="fg"><label>Objet de votre demande *</label><input type="text" required></div>
@@ -1448,23 +1448,23 @@ h1, h2, h3, .hero-title, .hero-video-caption {
   <div class="page" id="pg-nettoyage">
     <div class="page-header">
       <div class="hero-eyebrow">Soins Chamaniques</div>
-      <h2>Extraction &amp; Recouvrement d'Ames</h2>
-      <p>Liberez vos espaces de vie des energies perturbatrices.</p>
+      <h2>Extraction &amp; Recouvrement d'Âmes</h2>
+      <p>Liberez vos espaces de vie des énergies perturbatrices.</p>
     
     </div>
     <div class="content">
       <h3>Purifier votre lieu de vie</h3>
-      <p>Le nettoyage energetique vise a liberer un lieu (domicile, bureau, cabinet) d'energies anciennes ou perturbatrices. Il purifie les pieces et le mobilier de leurs souvenirs et emotions, pour une atmosphere plus apaisee et un sommeil plus serein.</p>
+      <p>Le nettoyage énergétique vise à libérer un lieu (domicile, bureau, cabinet) d'énergies anciennes ou perturbatrices. Il purifie les pièces et le mobilier de leurs souvenirs et emotions, pour une atmosphère plus apaisée et un sommeil plus serein.</p>
 
-      <h3>Retrait d'entites</h3>
-      <p>Le retrait d'entites repose sur une anamnese et un diagnostic au pendule. Il concerne les lieux, les objets ou la personne. Fatigue inexpliquee, bruits ou deplacements d'objets peuvent etre des signes. Je pratique ces rituels depuis plus de 10 ans.</p>
+      <h3>Retrait d'entités</h3>
+      <p>Le retrait d'entités repose sur une anamnese et un diagnostic au pendule. Il concerne les lieux, les objets ou la personne. Fatigue inexpliquée, bruits ou déplacements d'objets peuvent être des signes. Je pratique ces rituels depuis plus de 10 ans.</p>
 
       <div class="prices-row reveal">
         <div class="price-card">
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span>
-          <h4>Nettoyage energetique / Retrait d'entites</h4>
+          <h4>Nettoyage énergétique / Retrait d'entités</h4>
           <div class="amount">CHF 150.-</div>
-          <div class="desc">Intervention complete a domicile ou a distance.</div>
+          <div class="desc">Intervention complète à domicile ou à distance.</div>
         </div>
       </div>
     </div>
@@ -1475,17 +1475,17 @@ h1, h2, h3, .hero-title, .hero-video-caption {
     <div class="page-header">
       <div class="hero-eyebrow">Soins Chamaniques</div>
       <h2>Soins au Tambour</h2>
-      <p>Le tambour chamanique comme outil de guerison, de voyage interieur et de soin sonore.</p>
+      <p>Le tambour chamanique comme outil de guérison, de voyage intérieur et de soin sonore.</p>
     
     </div>
     <div class="content">
       <h3>Le pouvoir du tambour</h3>
-      <p>Le tambour chamanique est l'un des outils les plus puissants de la medecine chamanique. Son rythme regulier permet d'entrer dans un etat modifie de conscience propice au voyage chamanique et a la guerison energetique.</p>
-      <p>Lors d'une seance de soin au tambour, le praticien entre en contact avec les esprits aidants pour faciliter le recouvrement d'ame et l'extraction des energies nefastes.</p>
+      <p>Le tambour chamanique est l'un des outils les plus puissants de la médecine chamanique. Son rythme régulier permet d'entrer dans un état modifie de conscience propice au voyage chamanique et à la guérison énergétique.</p>
+      <p>Lors d'une séance de soin au tambour, le praticien entre en contact avec les esprits aidants pour faciliter le recouvrement d'âme et l'extraction des énergies néfastes.</p>
 
       <div class="info-box spirit reveal">
-        <h4>Deroulement d'une seance</h4>
-        <p>La seance debute par un entretien, suivi d'une meditation accompagnee au son du tambour. Le praticien voyage pour vous et vous transmet les messages recus.</p>
+        <h4>Déroulement d'une séance</h4>
+        <p>La séance debute par un entretien, suivi d'une méditation accompagnée au son du tambour. Le praticien voyage pour vous et vous transmet les messages recus.</p>
       </div>
 
       <div class="prices-row reveal">
@@ -1493,19 +1493,19 @@ h1, h2, h3, .hero-title, .hero-video-caption {
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.66 3.58 3 8 3s8-1.34 8-3V8"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></span>
           <h4>Soin au Tambour</h4>
           <div class="amount">CHF 90.-</div>
-          <div class="desc">Seance complete avec voyage chamanique.</div>
+          <div class="desc">Séance complète avec voyage chamanique.</div>
         </div>
       </div>
 
       <hr style="border:none;border-top:1px solid var(--border);margin:2.5rem 0">
 
       <h3>Soin sonore au tambour</h3>
-      <p>Ce soin permet de nettoyer le corps energetique, de procurer un meilleur sommeil, d'augmenter l'energie, d'avoir une meilleure concentration et de soulager les migraines.</p>
+      <p>Ce soin permet de nettoyer le corps énergétique, de procurer un meilleur sommeil, d'augmenter l'énergie, d'avoir une meilleure concentration et de soulager les migraines.</p>
 
       <div class="info-box spirit reveal">
         <h4>Le saviez-vous ?</h4>
-        <p>Une quinzaine de minutes de soin au tambour a une equivalence de 4 heures de meditation corporelle.</p>
-        <p>Le battement regulier du tambour a pour effet de reequilibrer et de synchroniser les frequences des deux hemispheres cerebraux, et donc d'eviter un desequilibre.</p>
+        <p>Une quinzaine de minutes de soin au tambour à une equivalence de 4 heures de méditation corporelle.</p>
+        <p>Le battement régulier du tambour a pour effet de rééquilibrer et de synchroniser les fréquences des deux hemispheres cerebraux, et donc d'éviter un déséquilibre.</p>
       </div>
 
       <div class="prices-row reveal">
@@ -1513,7 +1513,7 @@ h1, h2, h3, .hero-title, .hero-video-caption {
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
           <h4>Soin sonore au tambour</h4>
           <div class="amount">CHF 30.-</div>
-          <div class="desc">Seance de 30 minutes.</div>
+          <div class="desc">Séance de 30 minutes.</div>
         </div>
       </div>
     </div>
@@ -1524,22 +1524,22 @@ h1, h2, h3, .hero-title, .hero-video-caption {
     <div class="page-header">
       <div class="hero-eyebrow">Chamanisme</div>
       <h2>Mon Animal Totem</h2>
-      <p>Rencontrez votre animal protecteur lors d'une meditation guidee.</p>
+      <p>Rencontrez votre animal protecteur lors d'une méditation guidée.</p>
     <div class="img-duo img-reveal">
                 </div>
 
     </div>
     <div class="content">
       <h3>Rencontrer son animal totem</h3>
-      <p>Une seance de 1h avec minimum 30 minutes de meditation au son du tambour, pour decouvrir votre animal totem. Cette meditation vous permet d'entrer en relation avec cet animal, qui reflete votre personnalite, revele vos forces et faiblesses, et vous accompagne tout au long de votre vie.</p>
-      <p>L'animal totem est comme un ange gardien : il vous protege, vous guide et vous soutient dans les moments importants de votre existence.</p>
+      <p>Une séance de 1h avec minimum 30 minutes de méditation au son du tambour, pour découvrir votre animal totem. Cette méditation vous permet d'entrer en relation avec cet animal, qui reflete votre personnalite, révèle vos forces et faiblesses, et vous accompagne tout au long de votre vie.</p>
+      <p>L'animal totem est comme un ange gardien : il vous protège, vous guide et vous soutient dans les moments importants de votre existence.</p>
 
       <div class="prices-row reveal">
         <div class="price-card">
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l3 9h10l3-9"/><path d="M7 13c0 4 2 7 5 7s5-3 5-7"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M10 14l2 2 2-2"/></svg></span>
-          <h4>Decouverte de l'animal totem</h4>
+          <h4>Découverte de l'animal totem</h4>
           <div class="amount">CHF 90.-</div>
-          <div class="desc">Seance de 1h avec minimum 30 min. de meditation au son du tambour.</div>
+          <div class="desc">Séance de 1h avec minimum 30 min. de méditation au son du tambour.</div>
         </div>
       </div>
     </div>
@@ -1555,12 +1555,12 @@ h1, h2, h3, .hero-title, .hero-video-caption {
     </div>
     <div class="content">
       <h3>Restauration de son animal de pouvoir</h3>
-      <p>L'esprit gardien vous protege contre les energies negatives externes. Une personne deprimee, fragile ou souvent malade pourrait avoir perdu son animal de pouvoir.</p>
-      <p>La seance proposee est une meditation au son du tambour pour retrouver cet animal et le reintegrer, afin de retrouver force et protection.</p>
+      <p>L'esprit gardien vous protège contre les énergies négatives externes. Une personne deprimee, fragile ou souvent malade pourrait avoir perdu son animal de pouvoir.</p>
+      <p>La séance proposée est une méditation au son du tambour pour retrouver cet animal et le reintegrer, afin de retrouver force et protection.</p>
 
       <div class="info-box reveal">
         <h4>L'esprit gardien</h4>
-        <p>L'esprit gardien rend celui qui le possede resistant aux differentes intrusions d'energies negatives externes.</p>
+        <p>L'esprit gardien rend celui qui le possède résistant aux différentes intrusions d'énergies négatives externes.</p>
       </div>
 
       <div class="prices-row reveal">
@@ -1568,41 +1568,41 @@ h1, h2, h3, .hero-title, .hero-video-caption {
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2-3 5-5 10-5 4 0 7 1 10 5-3 0-5 2-5 5 0 2 1 4 3 5-3 0-6-1-8-4l-4 6"/><circle cx="15" cy="8" r="1" fill="currentColor"/></svg></span>
           <h4>Restauration de l'animal de pouvoir</h4>
           <div class="amount">CHF 90.-</div>
-          <div class="desc">Seance de meditation profonde au tambour chamanique.</div>
+          <div class="desc">Séance de méditation profonde au tambour chamanique.</div>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ============ GEOBIOLOGIE ============ -->
-  <div class="page" id="pg-geobiologie">
+  <div class="page" id="pg-géobiologie">
     <div class="page-header">
       <div class="hero-eyebrow">Harmonisation des lieux</div>
-      <h2>Geobiologie</h2>
-      <p>Harmoniser les lieux pour le bien-etre.</p>
+      <h2>Géobiologie</h2>
+      <p>Harmoniser les lieux pour le bien-être.</p>
     
     </div>
     <div class="content">
-      <h3>L'art de detecter et d'harmoniser</h3>
-      <p>Que ce soit pour un projet immobilier, un malaise inexplique a domicile, ou pour vivre dans un lieu en accord avec ses energies, la geobiologie detecte et harmonise les influences invisibles qui touchent la sante, le bien-etre et l'equilibre dans les lieux de vie.</p>
+      <h3>L'art de détecter et d'harmoniser</h3>
+      <p>Que ce soit pour un projet immobilier, un malaise inexpliqué à domicile, ou pour vivre dans un lieu en accord avec ses énergies, la géobiologie détecté et harmonise les influences invisibles qui touchent la santé, le bien-être et l'équilibre dans les lieux de vie.</p>
 
       <h3>Domaines etudies</h3>
       <ul>
-        <li>Reseaux telluriques</li>
-        <li>Champs electromagnetiques</li>
+        <li>Réseaux telluriques</li>
+        <li>Champs électromagnétiques</li>
         <li>Memoires des murs</li>
         <li>Eaux souterraines</li>
         <li>Cheminees cosmo-telluriques</li>
       </ul>
 
-      <p>Formee aupres de professionnels, j'interviens pour retablir une circulation energetique saine dans les habitations, bureaux, terrains et fermes.</p>
+      <p>Formée auprès de professionnels, j'interviens pour rétablir une circulation énergétique saine dans les habitations, bureaux, terrains et fermes.</p>
 
       <div class="prices-row reveal">
         <div class="price-card">
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span>
-          <h4>Maison complete ou terrain</h4>
+          <h4>Maison complète ou terrain</h4>
           <div class="amount">CHF 300.-</div>
-          <div class="desc">Intervention complete avec diagnostic et harmonisation.</div>
+          <div class="desc">Intervention complète avec diagnostic et harmonisation.</div>
         </div>
         <div class="price-card">
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg></span>
@@ -1621,12 +1621,12 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <h3>Demande de renseignement</h3>
       <div class="form-grid reveal">
         <div class="fg-row">
-          <div class="fg"><label>Prenom *</label><input type="text" required></div>
+          <div class="fg"><label>Prénom *</label><input type="text" required></div>
           <div class="fg"><label>Nom *</label><input type="text" required></div>
         </div>
         <div class="fg-row">
           <div class="fg"><label>E-mail *</label><input type="email" required></div>
-          <div class="fg"><label>Telephone *</label><input type="tel" required></div>
+          <div class="fg"><label>Téléphone *</label><input type="tel" required></div>
         </div>
         <div class="fg"><label>Message</label><textarea></textarea></div>
         <button class="btn btn-primary" type="button" style="align-self:start">Envoyer</button>
@@ -1639,27 +1639,27 @@ h1, h2, h3, .hero-title, .hero-video-caption {
     <div class="page-header">
       <div class="hero-eyebrow">Apprentissage</div>
       <h2>Formations</h2>
-      <p>Decouvrez et maitrisez l'art divinatoire dans un cadre bienveillant et structure.</p>
+      <p>Découvrez et maitrisez l'art divinatoire dans un cadre bienveillant et structure.</p>
     
     </div>
     <div class="content">
       <h3>Nos Formations</h3>
-      <p>Deux formations pour decouvrir et maitriser les arts divinatoires, dans un cadre bienveillant et structure.</p>
+      <p>Deux formations pour découvrir et maîtriser les arts divinatoires, dans un cadre bienveillant et structure.</p>
 
       <!-- ORACLE DU PETIT LENORMAND -->
       <div class="formation-card reveal" style="margin-top:32px;">
                 <h3>Formation : Oracle du Petit Lenormand</h3>
         <div class="info-box reveal" style="margin-top:16px;">
           <h4>Ou et quand ?</h4>
-          <p>Cabinet Renard Bleu, 1427 Bonvillars. 4 dimanches de 9h30 a 17h00. Dates a convenir avec les eleves. Groupe limite de 1 a 3 personnes.</p>
+          <p>Cabinet Renard Bleu, 1427 Bonvillars. 4 dimanches de 9h30 à 17h00. Dates à convenir avec les élèves. Groupe limité de 1 à 3 personnes.</p>
         </div>
         <div style="margin-top:16px;">
           <h4>Au programme</h4>
-          <p>Theorie : decouvrir et comprendre les 36 cartes. Pratique : maitriser les differents tirages. Une journee pour valider vos acquis.</p>
+          <p>Théorie : découvrir et comprendre les 36 cartes. Pratique : maîtriser les différents tirages. Une journée pour valider vos acquis.</p>
         </div>
         <div style="margin-top:16px;">
-          <h4>Informations cles</h4>
-          <p>Venir avec son propre Oracle du Petit Lenormand. Support de cours inclus. Parking a disposition.</p>
+          <h4>Informations clés</h4>
+          <p>Venir avec son propre Oracle du Petit Lenormand. Support de cours inclus. Parking à disposition.</p>
         </div>
       </div>
 
@@ -1668,15 +1668,15 @@ h1, h2, h3, .hero-title, .hero-video-caption {
                 <h3>Formation : Tarot Rider-Waite</h3>
         <div class="info-box reveal" style="margin-top:16px;">
           <h4>Ou et quand ?</h4>
-          <p>Cabinet Renard Bleu, 1427 Bonvillars. 10 dimanches de 9h30 a 17h00. Dates a convenir avec les eleves. Groupe limite de 1 a 3 personnes.</p>
+          <p>Cabinet Renard Bleu, 1427 Bonvillars. 10 dimanches de 9h30 à 17h00. Dates à convenir avec les élèves. Groupe limité de 1 à 3 personnes.</p>
         </div>
         <div style="margin-top:16px;">
           <h4>Au programme</h4>
-          <p>Decouvrir et comprendre les 78 cartes. Maitriser les differents tirages. Une journee pour valider vos acquis.</p>
+          <p>Découvrir et comprendre les 78 cartes. Maîtriser les différents tirages. Une journée pour valider vos acquis.</p>
         </div>
         <div style="margin-top:16px;">
-          <h4>Informations cles</h4>
-          <p>Venir avec son propre Tarot Rider-Waite. Support de cours inclus. Parking a disposition.</p>
+          <h4>Informations clés</h4>
+          <p>Venir avec son propre Tarot Rider-Waite. Support de cours inclus. Parking à disposition.</p>
         </div>
       </div>
 
@@ -1686,19 +1686,19 @@ h1, h2, h3, .hero-title, .hero-video-caption {
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6c2 0 4 1 4 3v13c0-1.5-1.5-2-3-2H2z"/><path d="M22 4h-6c-2 0-4 1-4 3v13c0-1.5 1.5-2 3-2h7z"/></svg></span>
           <span class="p-name">Oracle du Petit Lenormand</span>
           <span class="p-price">CHF 400.-</span>
-          <span class="p-desc">4 dimanches. Paiement a chaque journee de formation.</span>
+          <span class="p-desc">4 dimanches. Paiement à chaque journée de formation.</span>
         </div>
         <div class="price-card reveal">
           <span class="p-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><path d="M12 3v0M8.5 5.5l-.5-.5M15.5 5.5l.5-.5"/><path d="M7 17h10l1 3H6l1-3z"/><path d="M9 10c1-2 3-3 5-2"/></svg></span>
           <span class="p-name">Tarot Rider-Waite</span>
           <span class="p-price">CHF 1200.-</span>
-          <span class="p-desc">10 dimanches. Paiement a chaque journee de formation.</span>
+          <span class="p-desc">10 dimanches. Paiement à chaque journée de formation.</span>
         </div>
       </div>
 
       <div class="info-box fox reveal" style="margin-top:40px;">
         <h4>Inscriptions</h4>
-        <p>Pour plus d'informations et vous inscrire, contactez-moi par telephone au <a href="tel:+41793745983">079 374 59 83</a> ou par e-mail a info@renardbleu.ch.</p>
+        <p>Pour plus d'informations et vous inscrire, contactez-moi par téléphone au <a href="tel:+41793745983">079 374 59 83</a> ou par e-mail à info@renardbleu.ch.</p>
       </div>
     </div>
   </div>
@@ -1708,7 +1708,7 @@ h1, h2, h3, .hero-title, .hero-video-caption {
     <div class="page-header">
       <div class="hero-eyebrow">Renard Bleu</div>
       <h2>Me contacter</h2>
-      <p>Par telephone ou via le formulaire en ligne.</p>
+      <p>Par téléphone ou via le formulaire en ligne.</p>
     
     </div>
     <div class="form-section">
@@ -1717,7 +1717,7 @@ h1, h2, h3, .hero-title, .hero-video-caption {
         <a class="ci-row" href="tel:+41793745983">
           <div class="ci-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
           <div>
-            <div class="ci-label">Telephone</div>
+            <div class="ci-label">Téléphone</div>
             <div class="ci-val">+41 79 374 59 83</div>
           </div>
         </a>
@@ -1728,18 +1728,18 @@ h1, h2, h3, .hero-title, .hero-video-caption {
             <div class="ci-val">info@renardbleu.ch</div>
           </div>
         </a>
-        <a class="ci-row" href="https://www.facebook.com/renard.bleu.therapeute" target="_blank">
+        <a class="ci-row" href="https://www.facebook.com/renard.bleu.thérapeute" target="_blank">
           <div class="ci-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
           <div>
             <div class="ci-label">Facebook</div>
             <div class="ci-val">Renard Bleu</div>
           </div>
         </a>
-        <a class="ci-row" href="https://www.instagram.com/renard.bleu.therapeute" target="_blank">
+        <a class="ci-row" href="https://www.instagram.com/renard.bleu.thérapeute" target="_blank">
           <div class="ci-icon"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg></div>
           <div>
             <div class="ci-label">Instagram</div>
-            <div class="ci-val">renard.bleu.therapeute</div>
+            <div class="ci-val">renard.bleu.thérapeute</div>
           </div>
         </a>
         
@@ -1748,12 +1748,12 @@ h1, h2, h3, .hero-title, .hero-video-caption {
         <h3>Formulaire de contact</h3>
         <div class="form-grid">
           <div class="fg-row">
-            <div class="fg"><label>Prenom *</label><input type="text" required id="c-prenom"></div>
+            <div class="fg"><label>Prénom *</label><input type="text" required id="c-prénom"></div>
             <div class="fg"><label>Nom *</label><input type="text" required id="c-nom"></div>
           </div>
           <div class="fg-row">
             <div class="fg"><label>E-mail *</label><input type="email" required id="c-email"></div>
-            <div class="fg"><label>Telephone *</label><input type="tel" required id="c-tel"></div>
+            <div class="fg"><label>Téléphone *</label><input type="tel" required id="c-tel"></div>
           </div>
           <div class="fg"><label>Message</label><textarea id="c-msg"></textarea></div>
           <button class="btn btn-primary" type="button" style="align-self:start">Envoyer</button>
@@ -1766,12 +1766,12 @@ h1, h2, h3, .hero-title, .hero-video-caption {
   <div class="page" id="pg-paiement">
     <div class="page-header">
       <div class="hero-eyebrow">Contact</div>
-      <h2>Modalites de Paiement</h2>
+      <h2>Modalités de Paiement</h2>
       <p>Plusieurs options pour regler vos consultations.</p>
     
     </div>
     <div class="content">
-      <p>Afin de vous offrir une experience aussi fluide et securisee que possible, voici les moyens de paiement acceptes.</p>
+      <p>Afin de vous offrir une expérience aussi fluide et sécurisée que possible, voici les moyens de paiement acceptes.</p>
 
       <div class="pay-grid reveal">
         <div class="pay-method">
@@ -1790,7 +1790,7 @@ h1, h2, h3, .hero-title, .hero-video-caption {
 
       <div class="info-box reveal">
         <h4>TWINT</h4>
-        <p>Numero : 079 374 59 83 (Renard Bleu)<br>Solution rapide et securisee depuis votre smartphone.</p>
+        <p>Numero : 079 374 59 83 (Renard Bleu)<br>Solution rapide et sécurisée depuis votre smartphone.</p>
       </div>
 
       <div class="info-box fox reveal">
@@ -1809,7 +1809,7 @@ h1, h2, h3, .hero-title, .hero-video-caption {
         <p>Acceptees pour les consultations en personne.</p>
       </div>
 
-      <p>Pour toute question sur le paiement, n'hesitez pas a me contacter via la <a href="#" onclick="goTo('contact');return false" style="color:var(--fox)">page de contact</a>.</p>
+      <p>Pour toute question sur le paiement, n'hésitez pas à me contacter via la <a href="#" onclick="goTo('contact');return false" style="color:var(--fox)">page de contact</a>.</p>
     </div>
   </div>
 
@@ -1817,27 +1817,27 @@ h1, h2, h3, .hero-title, .hero-video-caption {
   <div class="page" id="pg-mentions">
     <div class="page-header">
       <div class="hero-eyebrow">Contact</div>
-      <h2>Mentions legales</h2>
+      <h2>Mentions légales</h2>
     </div>
     <div class="content">
-      <h3>Editeur du site</h3>
+      <h3>Éditeur du site</h3>
       <p>Renard Bleu<br>
       Nathalie Baugin<br>
       Rue des Fontaines 9A<br>
       CH-1427 Bonvillars<br>
       Suisse</p>
     
-      <p>Telephone : +41 79 374 59 83<br>
+      <p>Téléphone : +41 79 374 59 83<br>
       E-mail : info@renardbleu.ch</p>
 
-      <h3>Hebergement</h3>
-      <p>Ce site est heberge par GitHub Pages.</p>
+      <h3>Hébergement</h3>
+      <p>Ce site est hébergé par GitHub Pages.</p>
 
-      <h3>Propriete intellectuelle</h3>
-      <p>L'ensemble du contenu de ce site (textes, images, logo) est la propriete de Renard Bleu. Toute reproduction est interdite sans autorisation prealable.</p>
+      <h3>Propriété intellectuelle</h3>
+      <p>L'ensemble du contenu de ce site (textes, images, logo) est la propriété de Renard Bleu. Toute reproduction est interdite sans autorisation préalable.</p>
 
-      <h3>Responsabilite</h3>
-      <p>Les prestations proposees ne se substituent en aucun cas a un avis medical. Elles s'inscrivent dans une demarche complementaire de bien-etre.</p>
+      <h3>Responsabilité</h3>
+      <p>Les prestations proposées ne se substituent en aucun cas à un avis médical. Elles s'inscrivent dans une démarche complémentaire de bien-être.</p>
     </div>
   </div>
 
@@ -1850,17 +1850,17 @@ h1, h2, h3, .hero-title, .hero-video-caption {
       <a class="ft-link" onclick="goTo('accueil')">Accueil</a>
       <a class="ft-link" onclick="goTo('voyance')">Voyance &amp; Guidance</a>
       <a class="ft-link" onclick="goTo('soins')">Soins Chamaniques</a>
-      <a class="ft-link" onclick="goTo('geobiologie')">Geobiologie</a>
+      <a class="ft-link" onclick="goTo('géobiologie')">Géobiologie</a>
       <a class="ft-link" onclick="goTo('formation')">Formations</a>
       <a class="ft-link" onclick="goTo('contact')">Contact</a>
       <a class="ft-link" onclick="goTo('paiement')">Paiement</a>
-      <a class="ft-link" onclick="goTo('mentions')">Mentions legales</a>
+      <a class="ft-link" onclick="goTo('mentions')">Mentions légales</a>
     </div>
     <div class="ft-social">
-      <a class="soc-link" href="https://www.facebook.com/renard.bleu.therapeute" target="_blank" aria-label="Facebook">f</a>
-      <a class="soc-link" href="https://www.instagram.com/renard.bleu.therapeute" target="_blank" aria-label="Instagram">ig</a>
+      <a class="soc-link" href="https://www.facebook.com/renard.bleu.thérapeute" target="_blank" aria-label="Facebook">f</a>
+      <a class="soc-link" href="https://www.instagram.com/renard.bleu.thérapeute" target="_blank" aria-label="Instagram">ig</a>
     </div>
-    <div class="ft-copy">&copy; 2027 Renard Bleu. Tous droits reserves.</div>
+    <div class="ft-copy">&copy; 2027 Renard Bleu. Tous droits réservés.</div>
   </footer>
 </div>
 
